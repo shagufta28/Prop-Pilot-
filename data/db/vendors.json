@@ -1,0 +1,249 @@
+[
+  {
+    "id": "vendor-1794244794930-x531",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "tradeLicense": "DED-729598",
+    "licenseNumber": "CN-199104",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "address": "Dubai, United Arab Emirates",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "paymentTerms": "Net 30",
+    "completedJobsCount": 0,
+    "rating": 4.8,
+    "status": "Active",
+    "createdAt": "2026-11-09T17:19:54.930Z"
+  },
+  {
+    "id": "vendor-1794244470231-d1kc",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "tradeLicense": "DED-660863",
+    "licenseNumber": "CN-133838",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "rating": 4.8,
+    "status": "Active",
+    "createdAt": "2026-11-09T17:14:30.231Z"
+  },
+  {
+    "id": "vendor-1794244108005-aksv",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "tradeLicense": "DED-782697",
+    "licenseNumber": "CN-448968",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "rating": 4.8,
+    "status": "Active",
+    "createdAt": "2026-11-09T17:08:28.005Z"
+  },
+  {
+    "id": "vnd-1794242570025-cf2f",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "address": "Al Quoz Industrial Area, Dubai, UAE",
+    "licenseNumber": "TL-DXB-322768",
+    "paymentTerms": "Net 30",
+    "status": "Active",
+    "rating": 4.9,
+    "notes": "FTA Registered Vendor; approved for enterprise contracts.",
+    "completedJobsCount": 0,
+    "createdAt": "2026-11-09T16:42:50.025Z",
+    "updatedAt": "2026-11-09T16:42:50.025Z"
+  },
+  {
+    "id": "vnd-1794242360668-79ih",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "address": "Al Quoz Industrial Area, Dubai, UAE",
+    "licenseNumber": "TL-DXB-629954",
+    "paymentTerms": "Net 30",
+    "status": "Active",
+    "rating": 4.9,
+    "notes": "FTA Registered Vendor; approved for enterprise contracts.",
+    "completedJobsCount": 0,
+    "createdAt": "2026-11-09T16:39:20.668Z",
+    "updatedAt": "2026-11-09T16:39:20.668Z"
+  },
+  {
+    "id": "vnd-1794242287427-93ez",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "address": "Al Quoz Industrial Area, Dubai, UAE",
+    "licenseNumber": "TL-DXB-317413",
+    "paymentTerms": "Net 30",
+    "status": "Active",
+    "rating": 4.9,
+    "notes": "FTA Registered Vendor; approved for enterprise contracts.",
+    "completedJobsCount": 0,
+    "createdAt": "2026-11-09T16:38:07.427Z",
+    "updatedAt": "2026-11-09T16:38:07.427Z"
+  },
+  {
+    "id": "vnd-1794242204622-t3m6",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "address": "Al Quoz Industrial Area, Dubai, UAE",
+    "licenseNumber": "TL-DXB-633460",
+    "paymentTerms": "Net 30",
+    "status": "Active",
+    "rating": 4.9,
+    "notes": "FTA Registered Vendor; approved for enterprise contracts.",
+    "completedJobsCount": 0,
+    "createdAt": "2026-11-09T16:36:44.622Z",
+    "updatedAt": "2026-11-09T16:36:44.622Z"
+  },
+  {
+    "id": "vnd-1794242163719-bzmg",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "address": "Al Quoz Industrial Area, Dubai, UAE",
+    "licenseNumber": "TL-DXB-146624",
+    "paymentTerms": "Net 30",
+    "status": "Active",
+    "rating": 4.9,
+    "notes": "FTA Registered Vendor; approved for enterprise contracts.",
+    "completedJobsCount": 0,
+    "createdAt": "2026-11-09T16:36:03.719Z",
+    "updatedAt": "2026-11-09T16:36:03.719Z"
+  },
+  {
+    "id": "vnd-1794242082429-z5ct",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Emirates District Cooling Services PJSC",
+    "contactPerson": "Ziad Mansour",
+    "email": "z.mansour@emcool.ae",
+    "phone": "+971 4 800 2445",
+    "serviceCategories": [
+      "HVAC",
+      "District Cooling"
+    ],
+    "address": "Al Quoz Industrial Area, Dubai, UAE",
+    "licenseNumber": "TL-DXB-383825",
+    "paymentTerms": "Net 30",
+    "status": "Active",
+    "rating": 4.9,
+    "notes": "FTA Registered Vendor; approved for enterprise contracts.",
+    "completedJobsCount": 0,
+    "createdAt": "2026-11-09T16:34:42.429Z",
+    "updatedAt": "2026-11-09T16:34:42.429Z"
+  },
+  {
+    "id": "vendor-alfuttaim-01",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Al-Futtaim Engineering & Technologies",
+    "contactPerson": "Zaid Haddad",
+    "email": "mep.service@alfuttaim.ae",
+    "phone": "+971 4 213 8888",
+    "serviceCategories": [
+      "HVAC Heavy Chillers",
+      "District Cooling Interconnects",
+      "BMS Scada Maintenance"
+    ],
+    "address": "Festival Tower, Dubai Festival City",
+    "licenseNumber": "CN-1029841-DXB",
+    "contractStartDate": "2026-01-01",
+    "contractEndDate": "2027-12-31",
+    "paymentTerms": "Net 30 Days",
+    "status": "Preferred",
+    "rating": 4.9,
+    "notes": "Master contractor for central chiller servicing and quarterly chemical water treatment.",
+    "completedJobsCount": 38,
+    "createdAt": "2026-01-05T09:00:00Z"
+  },
+  {
+    "id": "vendor-otis-02",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Otis Elevator Middle East LLC",
+    "contactPerson": "Carla De Souza",
+    "email": "service.dubai@otis.com",
+    "phone": "+971 4 338 0001",
+    "serviceCategories": [
+      "Elevator High-Speed",
+      "Escalators",
+      "Traversers & Hoists"
+    ],
+    "address": "Umm Hurair 2, Dubai Healthcare City",
+    "licenseNumber": "CN-883921-DXB",
+    "contractStartDate": "2025-06-01",
+    "contractEndDate": "2027-05-31",
+    "paymentTerms": "Net 45 Days",
+    "status": "Preferred",
+    "rating": 4.8,
+    "notes": "24/7 emergency elevator rescue and monthly preventive maintenance contract.",
+    "completedJobsCount": 42,
+    "createdAt": "2026-01-05T09:30:00Z"
+  },
+  {
+    "id": "vendor-ecolab-03",
+    "organizationId": "org-dubai-apex-facilities",
+    "companyName": "Ecolab Middle East Pest & Sanitation",
+    "contactPerson": "David Morrison",
+    "email": "pest.service@ecolab.ae",
+    "phone": "+971 4 883 4400",
+    "serviceCategories": [
+      "Pest Control",
+      "Sanitization",
+      "Deep Commercial Cleaning"
+    ],
+    "address": "JAFZA South, Jebel Ali Free Zone",
+    "licenseNumber": "CN-449102-DXB",
+    "paymentTerms": "Net 15 Days",
+    "status": "Active",
+    "rating": 4.6,
+    "notes": "Dubai Municipality approved eco-friendly pest prevention program.",
+    "completedJobsCount": 29,
+    "createdAt": "2026-02-01T10:00:00Z"
+  }
+]

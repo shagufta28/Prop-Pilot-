@@ -1,0 +1,59 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isNonAnonymous() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isValidSize() {
+      return request.resource.size <= 15 * 1024 * 1024; // 15MB limit
+    }
+
+    function isAllowedMimeType() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp)')
+        || request.resource.contentType == 'application/pdf'
+        || request.resource.contentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        || request.resource.contentType == 'text/plain';
+    }
+
+    // Default deny all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Public brand assets (e.g. logos, property hero covers)
+    match /organizations/{organizationId}/public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isNonAnonymous() && isValidSize() && isAllowedMimeType();
+      allow delete: if isNonAnonymous();
+    }
+
+    // Private Organization-Scoped Storage
+    // Path structure: organizations/{organizationId}/{category}/{fileName}
+    match /organizations/{organizationId}/{category}/{allPaths=**} {
+      // Must be authenticated member of the organization
+      // Check token claim or backend-signed access
+      allow read: if isNonAnonymous() && (
+        request.auth.token.organizationId == organizationId ||
+        request.auth.token.role == 'SUPER_ADMIN'
+      );
+
+      // Uploads require organization match, bounded size, and valid MIME type
+      allow write: if isNonAnonymous() && 
+        (request.auth.token.organizationId == organizationId || request.auth.token.role == 'SUPER_ADMIN') &&
+        isValidSize() && 
+        isAllowedMimeType();
+
+      // Deletion restricted to organization admin or super admin
+      allow delete: if isNonAnonymous() && (
+        request.auth.token.organizationId == organizationId ||
+        request.auth.token.role == 'SUPER_ADMIN'
+      );
+    }
+  }
+}

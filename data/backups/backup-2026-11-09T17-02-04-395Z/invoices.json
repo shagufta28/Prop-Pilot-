@@ -1,0 +1,352 @@
+[
+  {
+    "id": "inv-1794242570026-44cx",
+    "invoiceNumber": "INV-2026-193",
+    "organizationId": "org-dubai-apex-facilities",
+    "customerName": "Lady Eleanor Vance",
+    "customerEmail": "eleanor.vance@royalholdings.ae",
+    "invoiceDate": "2026-11-09",
+    "dueDate": "2026-12-09",
+    "lineItems": [
+      {
+        "id": "1",
+        "description": "Island Villa Monthly Rent",
+        "quantity": 1,
+        "unitPrice": 85000,
+        "total": 85000
+      },
+      {
+        "id": "2",
+        "description": "Chiller & Marina Service Charge",
+        "quantity": 1,
+        "unitPrice": 5000,
+        "total": 5000
+      }
+    ],
+    "subtotal": 90000,
+    "taxRate": 5,
+    "taxAmount": 4500,
+    "discountAmount": 0,
+    "totalAmount": 94500,
+    "paidAmount": 94500,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "FTA compliant tax invoice in accordance with UAE Federal Decree-Law No. (8) of 2017.",
+    "createdAt": "2026-11-09T16:42:50.034Z",
+    "updatedAt": "2026-11-09T16:42:50.035Z"
+  },
+  {
+    "id": "inv-1794242360674-hf0a",
+    "invoiceNumber": "INV-2026-192",
+    "organizationId": "org-dubai-apex-facilities",
+    "customerName": "Lady Eleanor Vance",
+    "customerEmail": "eleanor.vance@royalholdings.ae",
+    "invoiceDate": "2026-11-09",
+    "dueDate": "2026-12-09",
+    "lineItems": [
+      {
+        "id": "1",
+        "description": "Island Villa Monthly Rent",
+        "quantity": 1,
+        "unitPrice": 85000,
+        "total": 85000
+      },
+      {
+        "id": "2",
+        "description": "Chiller & Marina Service Charge",
+        "quantity": 1,
+        "unitPrice": 5000,
+        "total": 5000
+      }
+    ],
+    "subtotal": 90000,
+    "taxRate": 5,
+    "taxAmount": 4500,
+    "discountAmount": 0,
+    "totalAmount": 94500,
+    "paidAmount": 94500,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "FTA compliant tax invoice in accordance with UAE Federal Decree-Law No. (8) of 2017.",
+    "createdAt": "2026-11-09T16:39:20.675Z",
+    "updatedAt": "2026-11-09T16:39:20.676Z"
+  },
+  {
+    "id": "inv-1794242287428-2hzg",
+    "invoiceNumber": "INV-2026-191",
+    "organizationId": "org-dubai-apex-facilities",
+    "customerName": "Lady Eleanor Vance",
+    "customerEmail": "eleanor.vance@royalholdings.ae",
+    "invoiceDate": "2026-11-09",
+    "dueDate": "2026-12-09",
+    "lineItems": [
+      {
+        "id": "1",
+        "description": "Island Villa Monthly Rent",
+        "quantity": 1,
+        "unitPrice": 85000,
+        "total": 85000
+      },
+      {
+        "id": "2",
+        "description": "Chiller & Marina Service Charge",
+        "quantity": 1,
+        "unitPrice": 5000,
+        "total": 5000
+      }
+    ],
+    "subtotal": 90000,
+    "taxRate": 5,
+    "taxAmount": 4500,
+    "discountAmount": 0,
+    "totalAmount": 94500,
+    "paidAmount": 94500,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "FTA compliant tax invoice in accordance with UAE Federal Decree-Law No. (8) of 2017.",
+    "createdAt": "2026-11-09T16:38:07.428Z",
+    "updatedAt": "2026-11-09T16:38:07.429Z"
+  },
+  {
+    "id": "inv-1794242204623-74ft",
+    "invoiceNumber": "INV-2026-190",
+    "organizationId": "org-dubai-apex-facilities",
+    "customerName": "Lady Eleanor Vance",
+    "customerEmail": "eleanor.vance@royalholdings.ae",
+    "invoiceDate": "2026-11-09",
+    "dueDate": "2026-12-09",
+    "lineItems": [
+      {
+        "id": "1",
+        "description": "Island Villa Monthly Rent",
+        "quantity": 1,
+        "unitPrice": 85000,
+        "total": 85000
+      },
+      {
+        "id": "2",
+        "description": "Chiller & Marina Service Charge",
+        "quantity": 1,
+        "unitPrice": 5000,
+        "total": 5000
+      }
+    ],
+    "subtotal": 90000,
+    "taxRate": 5,
+    "taxAmount": 4500,
+    "discountAmount": 0,
+    "totalAmount": 94500,
+    "paidAmount": 94500,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "FTA compliant tax invoice in accordance with UAE Federal Decree-Law No. (8) of 2017.",
+    "createdAt": "2026-11-09T16:36:44.623Z",
+    "updatedAt": "2026-11-09T16:36:44.624Z"
+  },
+  {
+    "id": "inv-1794242163719-2yy9",
+    "invoiceNumber": "INV-2026-189",
+    "organizationId": "org-dubai-apex-facilities",
+    "customerName": "Lady Eleanor Vance",
+    "customerEmail": "eleanor.vance@royalholdings.ae",
+    "invoiceDate": "2026-11-09",
+    "dueDate": "2026-12-09",
+    "lineItems": [
+      {
+        "id": "1",
+        "description": "Island Villa Monthly Rent",
+        "quantity": 1,
+        "unitPrice": 85000,
+        "total": 85000
+      },
+      {
+        "id": "2",
+        "description": "Chiller & Marina Service Charge",
+        "quantity": 1,
+        "unitPrice": 5000,
+        "total": 5000
+      }
+    ],
+    "subtotal": 90000,
+    "taxRate": 5,
+    "taxAmount": 4500,
+    "discountAmount": 0,
+    "totalAmount": 94500,
+    "paidAmount": 94500,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "FTA compliant tax invoice in accordance with UAE Federal Decree-Law No. (8) of 2017.",
+    "createdAt": "2026-11-09T16:36:03.719Z",
+    "updatedAt": "2026-11-09T16:36:03.720Z"
+  },
+  {
+    "id": "inv-1794242082429-4tpt",
+    "invoiceNumber": "INV-2026-188",
+    "organizationId": "org-dubai-apex-facilities",
+    "customerName": "Lady Eleanor Vance",
+    "customerEmail": "eleanor.vance@royalholdings.ae",
+    "invoiceDate": "2026-11-09",
+    "dueDate": "2026-12-09",
+    "lineItems": [
+      {
+        "id": "1",
+        "description": "Island Villa Monthly Rent",
+        "quantity": 1,
+        "unitPrice": 85000,
+        "total": 85000
+      },
+      {
+        "id": "2",
+        "description": "Chiller & Marina Service Charge",
+        "quantity": 1,
+        "unitPrice": 5000,
+        "total": 5000
+      }
+    ],
+    "subtotal": 90000,
+    "taxRate": 5,
+    "taxAmount": 4500,
+    "discountAmount": 0,
+    "totalAmount": 94500,
+    "paidAmount": 94500,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "FTA compliant tax invoice in accordance with UAE Federal Decree-Law No. (8) of 2017.",
+    "createdAt": "2026-11-09T16:34:42.429Z",
+    "updatedAt": "2026-11-09T16:34:42.431Z"
+  },
+  {
+    "id": "inv-2026-001",
+    "invoiceNumber": "INV-PP-2026-0182",
+    "organizationId": "org-dubai-apex-facilities",
+    "tenantId": "tenant-mv-01",
+    "customerName": "Marcus Vance",
+    "customerEmail": "tenant@proppilot.ae",
+    "propertyId": "prop-burj-crown",
+    "propertyName": "Burj Crown Residence",
+    "unitId": "unit-bc-4201",
+    "unitNumber": "Penthouse 4201",
+    "invoiceDate": "2026-11-01",
+    "dueDate": "2026-11-15",
+    "lineItems": [
+      {
+        "id": "li-1",
+        "description": "Monthly Residential Penthouse Rental - November 2026",
+        "quantity": 1,
+        "unitPrice": 38000,
+        "total": 38000
+      },
+      {
+        "id": "li-2",
+        "description": "Chiller & Air Conditioning Utility Advance",
+        "quantity": 1,
+        "unitPrice": 1500,
+        "total": 1500
+      },
+      {
+        "id": "li-3",
+        "description": "Dedicated Concierge & Valet Service Fee",
+        "quantity": 1,
+        "unitPrice": 800,
+        "total": 800
+      }
+    ],
+    "subtotal": 40300,
+    "taxRate": 5,
+    "taxAmount": 2015,
+    "discountAmount": 0,
+    "totalAmount": 42315,
+    "paidAmount": 42315,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "Payment confirmed via Emirates NBD Direct Wire Transfer Ref #E-992184.",
+    "createdAt": "2026-11-01T08:00:00Z"
+  },
+  {
+    "id": "inv-2026-002",
+    "invoiceNumber": "INV-PP-2026-0183",
+    "organizationId": "org-dubai-apex-facilities",
+    "tenantId": "tenant-ak-02",
+    "customerName": "Amira Khalid",
+    "customerEmail": "amira.khalid@dubaimedia.ae",
+    "propertyId": "prop-burj-crown",
+    "propertyName": "Burj Crown Residence",
+    "unitId": "unit-bc-1402",
+    "unitNumber": "Unit 1402",
+    "invoiceDate": "2026-11-01",
+    "dueDate": "2026-11-10",
+    "lineItems": [
+      {
+        "id": "li-1",
+        "description": "Monthly Suite Lease - November 2026",
+        "quantity": 1,
+        "unitPrice": 16500,
+        "total": 16500
+      },
+      {
+        "id": "li-2",
+        "description": "Building Maintenance & Amenities Surcharge",
+        "quantity": 1,
+        "unitPrice": 750,
+        "total": 750
+      }
+    ],
+    "subtotal": 17250,
+    "taxRate": 5,
+    "taxAmount": 862.5,
+    "discountAmount": 0,
+    "totalAmount": 18112.5,
+    "paidAmount": 0,
+    "currency": "AED",
+    "paymentStatus": "Sent",
+    "notes": "Due via UAE Central Bank direct debit on 10th November.",
+    "createdAt": "2026-11-01T08:30:00Z"
+  },
+  {
+    "id": "inv-2026-003",
+    "invoiceNumber": "INV-PP-2026-0184",
+    "organizationId": "org-dubai-apex-facilities",
+    "tenantId": "tenant-fintech-04",
+    "customerName": "Kestrel Capital Partners DIFC",
+    "customerEmail": "facilities@kestrelcap.com",
+    "propertyId": "prop-difc-gate",
+    "propertyName": "DIFC Gate Precision Center",
+    "unitId": "unit-difc-1600",
+    "unitNumber": "Floor 16 Commercial Suite",
+    "invoiceDate": "2026-11-01",
+    "dueDate": "2026-11-20",
+    "lineItems": [
+      {
+        "id": "li-1",
+        "description": "Commercial Grade-A Office Lease (Floor 16) - November 2026",
+        "quantity": 1,
+        "unitPrice": 125000,
+        "total": 125000
+      },
+      {
+        "id": "li-2",
+        "description": "Service Charges (Cleaning, Security, Facilities Management)",
+        "quantity": 1,
+        "unitPrice": 14000,
+        "total": 14000
+      },
+      {
+        "id": "li-3",
+        "description": "Allocated Basement Executive Parking (8 Bays)",
+        "quantity": 8,
+        "unitPrice": 600,
+        "total": 4800
+      }
+    ],
+    "subtotal": 143800,
+    "taxRate": 5,
+    "taxAmount": 7190,
+    "discountAmount": 0,
+    "totalAmount": 150990,
+    "paidAmount": 150990,
+    "currency": "AED",
+    "paymentStatus": "Paid",
+    "notes": "DIFC Corporate registered entity. Tax invoice generated in compliance with UAE FTA.",
+    "createdAt": "2026-11-01T09:00:00Z"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "notif-1",
+    "organizationId": "org-dubai-apex-facilities",
+    "recipientUserId": "demo-superadmin-01",
+    "title": "High Priority SLA Alert",
+    "message": "Ticket TICK-1039 (Water leak Unit 1402) has 4 hours remaining until SLA breach.",
+    "type": "sla",
+    "link": "/app/maintenance/TICK-1039",
+    "isRead": false,
+    "createdAt": "2026-11-06T16:00:00Z"
+  },
+  {
+    "id": "notif-2",
+    "organizationId": "org-dubai-apex-facilities",
+    "recipientUserId": "demo-superadmin-01",
+    "title": "New Maintenance Ticket",
+    "message": "Marcus Vance created TICK-1042 for HVAC Chiller issue at Penthouse 4201.",
+    "type": "ticket",
+    "link": "/app/maintenance/TICK-1042",
+    "isRead": true,
+    "createdAt": "2026-11-06T09:15:00Z"
+  },
+  {
+    "id": "notif-3",
+    "organizationId": "org-dubai-apex-facilities",
+    "recipientUserId": "demo-superadmin-01",
+    "title": "Commercial Invoice Paid",
+    "message": "Kestrel Capital Partners has settled Invoice INV-PP-2026-0184 (AED 150,990).",
+    "type": "invoice",
+    "link": "/app/invoices",
+    "isRead": true,
+    "createdAt": "2026-11-02T10:15:00Z"
+  }
+]

@@ -1,0 +1,230 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // REUSABLE SECURITY PRIMITIVES & ABAC HELPERS
+    // ==========================================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && (request.auth.token.email_verified == true || request.auth.token.firebase.sign_in_provider == 'google.com');
+    }
+
+    function isNonAnonymous() {
+      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Check if caller is member of the organization
+    function isOrgMember(orgId) {
+      return isNonAnonymous() && (
+        request.auth.token.organizationId == orgId ||
+        exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid))
+      );
+    }
+
+    // Check if caller has administrative privileges for the organization
+    function isOrgAdmin(orgId) {
+      return isNonAnonymous() && (
+        isSuperAdmin() ||
+        (
+          exists(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/organizations/$(orgId)/members/$(request.auth.uid)).data.role in ['SUPER_ADMIN', 'PROPERTY_MANAGER']
+        )
+      );
+    }
+
+    function isSuperAdmin() {
+      return isNonAnonymous() && (
+        request.auth.token.email == 'saifikaif159@gmail.com' ||
+        request.auth.token.role == 'SUPER_ADMIN'
+      );
+    }
+
+    // Default deny catch-all: Zero Trust
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Test connection document for health checks
+    match /test/{docId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // ==========================================
+    // ORGANIZATIONS & MEMBERSHIP (TASK 2)
+    // ==========================================
+
+    match /organizations/{organizationId} {
+      // Members can read their organization details
+      allow read: if isOrgMember(organizationId) || isSuperAdmin();
+      allow create: if isSuperAdmin() && isValidId(organizationId);
+      allow update: if isOrgAdmin(organizationId) && isValidId(organizationId);
+      allow delete: if isSuperAdmin();
+
+      // Organization Members Sub-Collection (Prevent Privilege Escalation)
+      match /members/{memberUserId} {
+        allow read: if isNonAnonymous() && (
+          request.auth.uid == memberUserId ||
+          isOrgAdmin(organizationId)
+        );
+        // Only Super Admin or Property Manager can create/update members
+        // Users cannot grant themselves roles or edit their own membership
+        allow create, update: if isOrgAdmin(organizationId) && 
+          incoming().organizationId == organizationId &&
+          (incoming().role != 'SUPER_ADMIN' || isSuperAdmin());
+        allow delete: if isSuperAdmin();
+      }
+    }
+
+    // Users Collection (PII Protected: self or Admin only)
+    match /users/{userId} {
+      allow read: if isNonAnonymous() && (
+        request.auth.uid == userId ||
+        isSuperAdmin()
+      );
+      allow create: if isNonAnonymous() && request.auth.uid == userId && isValidId(userId);
+      // Users cannot elevate their own role
+      allow update: if isNonAnonymous() && (
+        isSuperAdmin() ||
+        (request.auth.uid == userId && !incoming().diff(existing()).affectedKeys().hasAny(['role', 'organizationId']))
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // ==========================================
+    // PORTFOLIO ASSETS (Organization Isolated)
+    // ==========================================
+
+    match /properties/{propertyId} {
+      allow read: if isOrgMember(resource.data.organizationId);
+      allow create: if isOrgAdmin(incoming().organizationId) && isValidId(propertyId);
+      allow update: if isOrgAdmin(existing().organizationId) && incoming().organizationId == existing().organizationId;
+      allow delete: if isOrgAdmin(existing().organizationId);
+    }
+
+    match /units/{unitId} {
+      allow read: if isOrgMember(resource.data.organizationId);
+      allow create: if isOrgAdmin(incoming().organizationId) && isValidId(unitId);
+      allow update: if isOrgAdmin(existing().organizationId) && incoming().organizationId == existing().organizationId;
+      allow delete: if isOrgAdmin(existing().organizationId);
+    }
+
+    // Tenants & PII Protection (Passport, Emirates ID, Contacts)
+    match /tenants/{tenantId} {
+      allow read: if isNonAnonymous() && (
+        isOrgAdmin(resource.data.organizationId) ||
+        (isOrgMember(resource.data.organizationId) && resource.data.email == request.auth.token.email)
+      );
+      allow create, update: if isOrgAdmin(incoming().organizationId) && isValidId(tenantId);
+      allow delete: if isOrgAdmin(existing().organizationId);
+    }
+
+    // Leases & Ejari Tenancy Contracts
+    match /leases/{leaseId} {
+      allow read: if isNonAnonymous() && (
+        isOrgAdmin(resource.data.organizationId) ||
+        (isOrgMember(resource.data.organizationId) && resource.data.tenantEmail == request.auth.token.email)
+      );
+      allow create: if isOrgAdmin(incoming().organizationId) && isValidId(leaseId);
+      allow update: if isOrgAdmin(existing().organizationId) && incoming().organizationId == existing().organizationId;
+      allow delete: if isSuperAdmin();
+    }
+
+    // ==========================================
+    // OPERATIONS & MAINTENANCE
+    // ==========================================
+
+    match /maintenanceTickets/{ticketId} {
+      allow read: if isOrgMember(resource.data.organizationId) && (
+        isOrgAdmin(resource.data.organizationId) ||
+        resource.data.assignedTechnicianId == request.auth.uid ||
+        resource.data.createdByEmail == request.auth.token.email
+      );
+      allow create: if isOrgMember(incoming().organizationId) && isValidId(ticketId);
+      allow update: if isOrgMember(existing().organizationId) && (
+        isOrgAdmin(existing().organizationId) ||
+        (existing().assignedTechnicianId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'workNotes', 'resolvedAt']))
+      );
+      allow delete: if isOrgAdmin(existing().organizationId);
+    }
+
+    match /technicians/{techId} {
+      allow read: if isOrgMember(resource.data.organizationId);
+      allow create, update, delete: if isOrgAdmin(incoming().organizationId) && isValidId(techId);
+    }
+
+    match /vendors/{vendorId} {
+      allow read: if isOrgMember(resource.data.organizationId);
+      allow create, update, delete: if isOrgAdmin(incoming().organizationId) && isValidId(vendorId);
+    }
+
+    // ==========================================
+    // FINANCIAL RECORDS (Strict Organization Scoping)
+    // ==========================================
+
+    match /invoices/{invoiceId} {
+      allow read: if isNonAnonymous() && (
+        isOrgAdmin(resource.data.organizationId) ||
+        (isOrgMember(resource.data.organizationId) && resource.data.customerEmail == request.auth.token.email)
+      );
+      allow create: if isOrgAdmin(incoming().organizationId) && isValidId(invoiceId);
+      // Tenants can only update payment status/paidAmount when settling their own invoice
+      allow update: if isOrgMember(existing().organizationId) && (
+        isOrgAdmin(existing().organizationId) ||
+        (existing().customerEmail == request.auth.token.email && incoming().diff(existing()).affectedKeys().hasOnly(['paidAmount', 'paymentStatus', 'paidDate', 'paymentMethod']))
+      );
+      allow delete: if isOrgAdmin(existing().organizationId);
+    }
+
+    match /expenses/{expenseId} {
+      allow read: if isOrgAdmin(resource.data.organizationId);
+      allow create, update, delete: if isOrgAdmin(incoming().organizationId) && isValidId(expenseId);
+    }
+
+    // ==========================================
+    // DOCUMENTS & STORAGE METADATA
+    // ==========================================
+
+    match /storageFiles/{fileId} {
+      allow read: if isOrgMember(resource.data.organizationId);
+      allow create: if isOrgMember(incoming().organizationId) && isValidId(fileId);
+      allow update, delete: if isOrgAdmin(existing().organizationId);
+    }
+
+    // ==========================================
+    // AUDIT LOGS (IMMUTABLE APPEND-ONLY)
+    // ==========================================
+
+    match /auditLogs/{logId} {
+      allow read: if isOrgAdmin(resource.data.organizationId);
+      allow create: if isOrgMember(incoming().organizationId) && isValidId(logId);
+      allow update, delete: if false; // STRICTLY IMMUTABLE: Zero Updates, Zero Deletes
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isOrgMember(resource.data.organizationId) && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.userId == 'all'
+      );
+      allow create: if isOrgMember(incoming().organizationId) && isValidId(notificationId);
+      allow update: if isOrgMember(existing().organizationId) && incoming().diff(existing()).affectedKeys().hasOnly(['isRead', 'readAt']);
+      allow delete: if isOrgAdmin(existing().organizationId);
+    }
+  }
+}

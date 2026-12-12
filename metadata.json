@@ -1,0 +1,6 @@
+{
+  "name": "PropPilot - AI Property & Facilities Management",
+  "description": "Enterprise AI-powered Property and Facilities Management SaaS platform for residential and commercial portfolios, maintenance operations, and financial reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

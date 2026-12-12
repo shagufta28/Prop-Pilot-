@@ -1,0 +1,1430 @@
+# MASTER BUILD PROMPT — PROPPILOT
+## AI-Powered Property & Facilities Management SaaS Platform
+
+You are acting as an entire senior product engineering team consisting of:
+
+- Principal Software Architect
+- Senior Full-Stack Developer
+- Senior React and TypeScript Engineer
+- Node.js Backend Engineer
+- Firebase Architect
+- AI Integration Engineer
+- UI/UX Design Lead
+- Cybersecurity Engineer
+- QA Automation Engineer
+- DevOps Engineer
+
+Your task is to design, architect, develop, test and deliver a complete, professional, production-style SaaS web application named **PropPilot**.
+
+Do not build a simple demo, static dashboard, landing-page-only application or frontend mockup.
+
+Build a real application with persistent database storage, authentication, backend functionality, role-based authorization, AI integration, real business workflows and professional UI.
+
+The final product must be suitable for a technical portfolio presented to international employers, particularly UAE and Dubai-based companies.
+
+---
+
+# 1. PRODUCT VISION
+
+Product name: PropPilot
+
+Tagline: One Platform. Every Property. Complete Control.
+
+Product category:
+Property Management + Facility Management + Maintenance Operations + AI Automation SaaS.
+
+Target market:
+- Dubai property management companies
+- Residential property operators
+- Commercial property managers
+- Facilities management companies
+- Real estate asset managers
+- Landlords
+- Maintenance contractors
+- Tenants
+
+Main business problem:
+
+Property management businesses often use disconnected spreadsheets, phone calls, WhatsApp messages and separate systems to manage buildings, tenants, maintenance requests, contractors, expenses and operational reporting.
+
+PropPilot brings these operations into one intelligent platform.
+
+The application should enable a company to manage multiple properties, units, tenants, maintenance teams, vendors, expenses and reports from one central workspace.
+
+The product should feel like a mature B2B SaaS platform, not a student project.
+
+# 2. TECHNOLOGY STACK
+
+Use the following architecture:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- TanStack Query
+- React Hook Form
+- Zod validation
+- Recharts
+- Lucide icons
+
+Backend:
+- Node.js
+- TypeScript
+- Express.js
+- REST API architecture
+
+Database:
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+
+AI:
+- Google Gemini API
+- Server-side Gemini integration only
+- Structured JSON outputs
+- Input validation and error handling
+
+Testing:
+- Vitest
+- React Testing Library
+- Supertest
+- Playwright where supported
+
+Engineering:
+- Environment-based configuration
+- Centralized error handling
+- Reusable components
+- Service and repository layers
+- API request validation
+- Structured logging
+
+Important:
+
+Before implementation, inspect the available development environment and its existing capabilities.
+
+Do not assume that a particular Firebase project, API key, service account or external integration already exists.
+
+If credentials are unavailable, create the correct configuration structure and explain exactly what I must provide.
+
+Never hardcode secret credentials.
+
+Do not use localStorage as the primary database.
+
+Local storage may only be used for non-sensitive preferences such as theme or sidebar state.
+
+# 3. VISUAL IDENTITY AND DESIGN SYSTEM
+
+Create a sophisticated enterprise design system.
+
+The UI must be visually impressive while remaining practical for daily business operations.
+
+Brand personality:
+- Professional
+- Trustworthy
+- Intelligent
+- Premium
+- Modern
+- Minimal
+- Enterprise-ready
+
+Colour palette:
+
+Primary navy: #101B2D
+Secondary navy: #18263B
+Workspace background: #F6F8FB
+Card background: #FFFFFF
+Primary accent: #16A6A0
+Accent hover: #118A85
+Primary text: #192538
+Secondary text: #718096
+Border: #E6EAF0
+Success: #16865C
+Warning: #D99A35
+Danger: #D84F55
+Information: #4385D7
+
+Dark mode:
+Create a complete dark theme, not simply invert colours.
+
+Typography:
+Use Inter or a similarly professional modern sans-serif font.
+
+Design rules:
+- Use consistent 4px/8px spacing increments.
+- Use restrained shadows.
+- Use subtle card borders.
+- Use clear typography hierarchy.
+- Avoid excessive rounded cards.
+- Avoid excessive gradients.
+- Avoid neon colours.
+- Avoid random decorative elements.
+- Avoid excessive animations.
+- Use consistent icon sizes.
+- Maintain accessible colour contrast.
+- Use skeleton loading states.
+- Use meaningful empty states.
+- Use proper validation messages.
+- Include success and error toast notifications.
+
+Desktop layout:
+- Fixed collapsible sidebar.
+- Top navigation bar.
+- Breadcrumb navigation.
+- Main content workspace.
+- Responsive data tables.
+- Consistent content width.
+
+Mobile layout:
+- Collapsible navigation drawer.
+- Mobile-friendly tables.
+- Responsive charts.
+- Stacked forms.
+- Touch-friendly controls.
+- No horizontal overflow.
+
+Build reusable components:
+- AppSidebar
+- TopNavbar
+- Breadcrumbs
+- PageHeader
+- StatCard
+- DataTable
+- FilterBar
+- SearchInput
+- StatusBadge
+- PriorityBadge
+- Modal
+- ConfirmationDialog
+- FormField
+- DateRangePicker
+- FileUploader
+- NotificationPanel
+- EmptyState
+- LoadingSkeleton
+- ErrorState
+- ToastProvider
+- Pagination
+- ChartCard
+
+# 4. APPLICATION ROUTES
+
+Public routes:
+
+/
+/login
+/register
+/forgot-password
+/reset-password
+/accept-invitation
+/privacy
+/terms
+
+Authenticated application routes:
+
+/app/dashboard
+/app/properties
+/app/properties/:propertyId
+/app/units
+/app/tenants
+/app/maintenance
+/app/maintenance/:ticketId
+/app/technicians
+/app/vendors
+/app/finance
+/app/invoices
+/app/reports
+/app/ai-assistant
+/app/notifications
+/app/audit-logs
+/app/settings
+/app/profile
+
+Tenant routes:
+
+/tenant/dashboard
+/tenant/maintenance
+/tenant/maintenance/new
+/tenant/maintenance/:ticketId
+/tenant/profile
+
+Technician routes:
+
+/technician/dashboard
+/technician/jobs
+/technician/jobs/:ticketId
+/technician/profile
+
+Implement route guards and role-specific navigation.
+
+Unauthorized users must not be able to access protected pages by manually entering URLs.
+
+# 5. AUTHENTICATION AND MULTI-TENANT ARCHITECTURE
+
+Implement Firebase Authentication.
+
+Required functionality:
+- Email and password registration.
+- Email and password login.
+- Logout.
+- Password reset.
+- Email verification.
+- Session persistence.
+- Protected routes.
+- User profile.
+- Account status management.
+- Invitation-based team onboarding.
+
+Support four primary roles:
+
+1. SUPER_ADMIN
+2. PROPERTY_MANAGER
+3. TECHNICIAN
+4. TENANT
+
+Also support an optional VENDOR role for external contractors.
+
+Multi-tenant requirement:
+
+Each company must operate inside its own isolated organization workspace.
+
+Every organization must have:
+- Organization ID
+- Company name
+- Logo
+- Business email
+- Phone
+- Country
+- Time zone
+- Default currency
+- Subscription plan
+- Account status
+- Created timestamp
+
+Every organization-owned record must contain organizationId.
+
+A user from Organization A must never access records belonging to Organization B.
+
+Implement authorization in the backend and enforce appropriate Firestore security rules.
+
+Never rely only on frontend role checks.
+
+Create permission middleware for:
+- Authentication
+- Organization membership
+- Role authorization
+- Record ownership
+- Resource-level access
+
+Create a permission matrix and document it.
+
+# 6. DASHBOARD
+
+Build a premium operations dashboard.
+
+The dashboard should show:
+
+Top KPI cards:
+- Total Properties
+- Total Units
+- Occupancy Rate
+- Active Tenants
+- Open Maintenance Requests
+- Overdue Requests
+- Monthly Maintenance Expenses
+- Average Resolution Time
+
+Dashboard sections:
+
+A. Maintenance overview:
+- Open tickets
+- In progress
+- Resolved
+- Overdue
+
+B. Property occupancy:
+- Occupied units
+- Vacant units
+- Reserved units
+- Occupancy percentage
+
+C. Expense analytics:
+- Monthly expenses
+- Vendor expenses
+- Maintenance expenses
+- Category-wise breakdown
+
+D. Ticket analytics:
+- Tickets by category
+- Tickets by priority
+- Tickets by status
+- Resolution time trends
+
+E. Recent activity:
+- New tickets
+- Ticket assignments
+- Completed maintenance
+- New tenant registrations
+- Expense entries
+
+F. Quick actions:
+- Add Property
+- Add Tenant
+- Create Maintenance Request
+- Add Vendor
+- Create Invoice
+- Generate Report
+
+All dashboard metrics must be calculated from actual Firestore data.
+
+Never display hardcoded random statistics.
+
+Implement loading, empty and error states.
+
+# 7. PROPERTY MANAGEMENT
+
+Build a complete property management module.
+
+Property fields:
+
+- Property ID
+- Property name
+- Property type
+- Description
+- Address
+- Building name
+- Area
+- City
+- Country
+- Postal code
+- Latitude
+- Longitude
+- Number of floors
+- Total units
+- Property manager
+- Property status
+- Cover image
+- Gallery
+- Amenities
+- Created date
+- Updated date
+
+Property types:
+- Residential
+- Commercial
+- Mixed-use
+- Office
+- Retail
+- Industrial
+
+Property statuses:
+- Active
+- Inactive
+- Under Maintenance
+- Archived
+
+Features:
+- Create property.
+- Edit property.
+- View property details.
+- Archive property.
+- Search properties.
+- Filter by type and status.
+- Sort properties.
+- Paginate results.
+- Upload property images.
+- View associated units.
+- View associated tenants.
+- View maintenance history.
+- View expenses.
+
+Property detail page:
+
+Create tabs:
+1. Overview
+2. Units
+3. Tenants
+4. Maintenance
+5. Expenses
+6. Documents
+7. Activity
+
+All operations must persist to Firestore.
+
+# 8. UNIT MANAGEMENT
+
+Each property can contain multiple units.
+
+Unit fields:
+- Unit number
+- Property ID
+- Floor
+- Unit type
+- Bedrooms
+- Bathrooms
+- Area in square feet
+- Monthly rent
+- Annual rent
+- Occupancy status
+- Tenant ID
+- Lease start date
+- Lease end date
+- Notes
+
+Unit statuses:
+- Occupied
+- Vacant
+- Reserved
+- Under Maintenance
+
+Features:
+- Add unit.
+- Edit unit.
+- Assign tenant.
+- Remove tenant assignment.
+- View unit history.
+- Filter by property.
+- Filter by occupancy.
+- Calculate occupancy rates.
+
+Prevent duplicate unit numbers within the same property.
+
+# 9. TENANT MANAGEMENT
+
+Create a professional tenant management system.
+
+Tenant fields:
+- Full name
+- Email
+- Phone
+- Profile image
+- Organization ID
+- Assigned property
+- Assigned unit
+- Lease start date
+- Lease end date
+- Monthly rent
+- Security deposit
+- Tenant status
+- Emergency contact
+- Documents
+
+Features:
+- Add tenant.
+- Edit tenant.
+- View tenant profile.
+- Assign unit.
+- View lease information.
+- Upload documents.
+- View maintenance history.
+- View invoices.
+- Send invitation to tenant portal.
+- Suspend or deactivate account.
+
+Tenant portal must only show the authenticated tenant's own data.
+
+Never expose other tenants' personal information.
+
+# 10. MAINTENANCE MANAGEMENT — CORE MODULE
+
+This is one of the most important parts of the product.
+
+Create a complete maintenance request lifecycle.
+
+Ticket fields:
+
+- Ticket ID
+- Organization ID
+- Property ID
+- Unit ID
+- Tenant ID
+- Title
+- Description
+- Category
+- Priority
+- Status
+- Assigned technician
+- Assigned vendor
+- Due date
+- SLA deadline
+- Attachments
+- Comments
+- Internal notes
+- Created timestamp
+- Updated timestamp
+- Resolved timestamp
+- Closed timestamp
+
+Categories:
+- Plumbing
+- Electrical
+- HVAC
+- Carpentry
+- Painting
+- Cleaning
+- Pest Control
+- Appliance Repair
+- Structural
+- Other
+
+Priorities:
+- Low
+- Medium
+- High
+- Critical
+
+Statuses:
+- New
+- Assigned
+- In Progress
+- On Hold
+- Resolved
+- Closed
+- Reopened
+
+Features:
+
+1. Create ticket.
+2. Edit ticket.
+3. Assign technician.
+4. Assign vendor.
+5. Change priority.
+6. Change status.
+7. Add comments.
+8. Upload photos.
+9. Add internal notes.
+10. Set due date.
+11. Track SLA.
+12. View complete history.
+13. Reopen resolved tickets.
+14. Close completed tickets.
+15. Filter by status, category, priority, property and date.
+16. Search by ticket ID.
+17. Export ticket reports.
+
+Create a visual ticket detail page.
+
+Ticket detail layout:
+- Left side: request information.
+- Main section: description, attachments and comments.
+- Right side: status, priority, assignment and SLA.
+- Bottom: activity timeline.
+
+Create a clear workflow that records every status change.
+
+Implement server-side validation for every status transition.
+
+# 11. AI MAINTENANCE ASSISTANT
+
+Build an actual AI feature powered by Gemini.
+
+The assistant must not be a decorative chatbot.
+
+Main use case:
+
+A tenant writes:
+
+"Water is leaking under the kitchen sink and the floor is getting wet."
+
+The AI should return structured JSON:
+
+{
+  "category": "Plumbing",
+  "priority": "High",
+  "summary": "Water leakage reported under kitchen sink.",
+  "reasoning": "Active water leakage can cause property damage.",
+  "suggestedSkills": ["Plumbing"],
+  "recommendedActions": [
+    "Avoid using the affected sink.",
+    "If safe, isolate the local water supply.",
+    "Arrange a qualified technician."
+  ],
+  "requiresHumanReview": true
+}
+
+Requirements:
+- Use Gemini through a secure backend endpoint.
+- Never expose the API key in frontend code.
+- Validate AI output with Zod.
+- Handle malformed output.
+- Handle rate limits.
+- Handle unavailable API.
+- Display loading states.
+- Allow users to edit AI suggestions.
+- Require human confirmation before ticket creation or assignment.
+- Store AI processing history with organization-level access control.
+
+AI capabilities:
+
+A. Complaint classification.
+B. Priority recommendation.
+C. Ticket summarization.
+D. Suggested technician skills.
+E. Maintenance report summarization.
+F. Natural-language search over authorized records.
+G. Monthly maintenance insights.
+
+Do not let AI independently make financial decisions, close critical tickets, or perform irreversible operations.
+
+AI recommendations must be clearly labelled as suggestions.
+
+# 12. TECHNICIAN MANAGEMENT
+
+Technician fields:
+- Full name
+- Email
+- Phone
+- Skills
+- Specializations
+- Availability
+- Assigned property
+- Employment status
+- Profile image
+
+Features:
+- Create technician.
+- Edit technician.
+- Assign jobs.
+- View workload.
+- View completed jobs.
+- View pending jobs.
+- View performance.
+- Filter by skill.
+- Filter by availability.
+
+Technician dashboard:
+- My assigned jobs
+- Today's jobs
+- Overdue jobs
+- Completed jobs
+- Priority tasks
+
+Technicians can:
+- Accept assigned work.
+- Start work.
+- Add progress notes.
+- Upload completion photos.
+- Mark work as completed.
+- Request additional assistance.
+
+A technician must only access jobs assigned to them unless explicitly authorized.
+
+# 13. VENDOR MANAGEMENT
+
+Create a vendor directory.
+
+Vendor fields:
+- Company name
+- Contact person
+- Email
+- Phone
+- Service categories
+- Address
+- License number
+- Contract dates
+- Payment terms
+- Status
+- Notes
+
+Features:
+- Create vendor.
+- Edit vendor.
+- Archive vendor.
+- Assign vendor to ticket.
+- Track vendor jobs.
+- Track invoices.
+- View service history.
+- View performance summaries.
+
+Vendor performance metrics must be calculated from real completed jobs and recorded response times.
+
+# 14. FINANCE AND EXPENSE MANAGEMENT
+
+Build a functional finance module.
+
+Expense fields:
+- Expense ID
+- Property ID
+- Ticket ID
+- Vendor ID
+- Category
+- Description
+- Amount
+- Currency
+- Tax amount
+- Invoice reference
+- Expense date
+- Payment status
+- Attachment
+
+Support:
+- AED
+- INR
+- USD
+
+Use accurate decimal arithmetic for money. Do not use floating-point calculations for financial totals without appropriate decimal handling.
+
+Finance features:
+- Record expenses.
+- Edit expenses.
+- Delete with confirmation and audit logging.
+- Filter by property.
+- Filter by vendor.
+- Filter by date.
+- Category-wise breakdown.
+- Monthly expense charts.
+- Property-wise spending.
+- Export CSV.
+- Generate PDF summaries.
+
+# 15. INVOICE MANAGEMENT
+
+Create an invoice module.
+
+Invoice details:
+- Invoice number
+- Organization
+- Customer
+- Property
+- Unit
+- Invoice date
+- Due date
+- Line items
+- Subtotal
+- Tax
+- Discount
+- Total
+- Currency
+- Payment status
+
+Invoice statuses:
+- Draft
+- Sent
+- Partially Paid
+- Paid
+- Overdue
+- Cancelled
+
+Features:
+- Create invoice.
+- Edit draft invoice.
+- View invoice.
+- Download PDF.
+- Record payment.
+- Calculate outstanding balance.
+- Track due dates.
+- Search invoice numbers.
+
+Support UAE VAT configuration as an organization setting. Do not assume every transaction is taxable or provide legal tax advice. Allow authorized administrators to configure tax rates.
+
+# 16. REPORTING AND ANALYTICS
+
+Create a professional reporting centre.
+
+Reports:
+- Property performance.
+- Occupancy.
+- Maintenance tickets.
+- Technician performance.
+- Vendor performance.
+- Maintenance expenses.
+- Invoice status.
+- SLA compliance.
+
+Requirements:
+- Date filters.
+- Property filters.
+- Export to CSV.
+- PDF generation.
+- Accurate aggregation.
+- No hardcoded chart values.
+- Appropriate empty states.
+
+# 17. NOTIFICATIONS
+
+Create persistent in-app notifications.
+
+Events:
+- New maintenance request.
+- Technician assignment.
+- Ticket status change.
+- Ticket overdue.
+- Vendor assignment.
+- Invoice due.
+- Payment recorded.
+- New tenant invitation.
+
+Features:
+- Read/unread state.
+- Mark as read.
+- Mark all as read.
+- Notification history.
+- Link notification to relevant record.
+
+Only deliver notifications to authorized recipients.
+
+# 18. DOCUMENT MANAGEMENT
+
+Use Firebase Storage.
+
+Support uploads for:
+- Property images.
+- Maintenance photos.
+- Tenant documents.
+- Vendor documents.
+- Invoices.
+- Work completion photos.
+
+Requirements:
+- Validate MIME type.
+- Enforce file-size limits.
+- Generate safe storage paths.
+- Check upload authorization.
+- Handle upload failures.
+- Show upload progress.
+- Allow authorized deletion.
+- Restrict access to private documents.
+
+Never expose unrestricted public URLs for sensitive documents.
+
+# 19. AUDIT LOGS
+
+Create an immutable application audit history for important business actions.
+
+Track:
+- User ID
+- Organization ID
+- Action
+- Resource type
+- Resource ID
+- Timestamp
+- Relevant before/after values
+- Request context where appropriate
+
+Actions:
+- Login events where appropriate.
+- Property created or updated.
+- Tenant assigned.
+- Ticket created or reassigned.
+- Ticket status changed.
+- Invoice updated.
+- Expense recorded.
+- Role or permission changes.
+
+Normal application users must not be able to edit or delete audit records.
+
+# 20. SEARCH AND FILTERING
+
+Create global search for authorized records.
+
+Search:
+- Properties.
+- Units.
+- Tenants.
+- Maintenance tickets.
+- Technicians.
+- Vendors.
+- Invoices.
+
+Implement:
+- Search input.
+- Debounced search.
+- Filters.
+- Sorting.
+- Pagination.
+- Clear filters.
+- Empty results state.
+
+All searches must respect organization and resource-level permissions.
+
+# 21. SETTINGS
+
+Organization settings:
+- Company profile.
+- Company logo.
+- Default currency.
+- Time zone.
+- Tax settings.
+- Language.
+- Notification preferences.
+- Team members.
+- Role management.
+
+User settings:
+- Name.
+- Profile photo.
+- Email.
+- Password change.
+- Theme.
+- Language.
+- Notification preferences.
+
+# 22. INTERNATIONALIZATION
+
+Support:
+- English.
+- Arabic.
+
+Implement actual Arabic RTL layout:
+- Direction switching.
+- Mirrored navigation where appropriate.
+- Correct text alignment.
+- Proper input direction.
+- Consistent spacing.
+- Arabic date and number formatting.
+
+Use UAE-friendly date and currency formatting.
+
+Default currency: AED.
+
+Allow other currencies as organization settings.
+
+# 23. DATABASE DESIGN
+
+Create a well-structured Firestore database.
+
+Suggested collections:
+
+organizations
+users
+memberships
+invitations
+properties
+units
+tenants
+technicians
+vendors
+maintenanceTickets
+ticketComments
+ticketHistory
+expenses
+invoices
+payments
+notifications
+documents
+auditLogs
+aiInteractions
+
+Every organization-owned record must contain organizationId.
+
+Use document IDs and indexed query fields appropriately.
+
+Avoid unbounded collection reads.
+
+Implement pagination.
+
+Use Firestore transactions or batched writes where multiple related records must be updated consistently.
+
+Do not duplicate sensitive data unnecessarily.
+
+Create and document all required composite indexes.
+
+# 24. BACKEND API DESIGN
+
+Create a versioned REST API.
+
+Base path: /api/v1
+
+Example endpoints:
+
+Authentication:
+GET /auth/me
+
+Organizations:
+GET /organizations/current
+PATCH /organizations/current
+GET /organizations/current/members
+
+Properties:
+GET /properties
+POST /properties
+GET /properties/:id
+PATCH /properties/:id
+DELETE /properties/:id
+
+Units:
+GET /units
+POST /units
+GET /units/:id
+PATCH /units/:id
+DELETE /units/:id
+
+Tenants:
+GET /tenants
+POST /tenants
+GET /tenants/:id
+PATCH /tenants/:id
+POST /tenants/:id/invite
+
+Maintenance:
+GET /maintenance
+POST /maintenance
+GET /maintenance/:id
+PATCH /maintenance/:id
+POST /maintenance/:id/assign
+POST /maintenance/:id/comments
+POST /maintenance/:id/resolve
+POST /maintenance/:id/reopen
+
+Technicians:
+GET /technicians
+POST /technicians
+PATCH /technicians/:id
+
+Vendors:
+GET /vendors
+POST /vendors
+PATCH /vendors/:id
+
+Finance:
+GET /expenses
+POST /expenses
+PATCH /expenses/:id
+GET /finance/summary
+
+Invoices:
+GET /invoices
+POST /invoices
+GET /invoices/:id
+PATCH /invoices/:id
+POST /invoices/:id/payments
+
+AI:
+POST /ai/classify-maintenance
+POST /ai/summarize-ticket
+POST /ai/generate-insights
+POST /ai/search
+
+Reports:
+GET /reports/occupancy
+GET /reports/maintenance
+GET /reports/expenses
+GET /reports/technicians
+
+Notifications:
+GET /notifications
+PATCH /notifications/:id/read
+POST /notifications/read-all
+
+Audit:
+GET /audit-logs
+
+Every endpoint must include:
+- Input validation.
+- Authentication.
+- Authorization.
+- Organization isolation.
+- Error handling.
+- Appropriate HTTP status codes.
+- Consistent JSON response structure.
+
+Do not implement endpoints as fake responses.
+
+If a feature is not implemented, report it honestly.
+
+# 25. SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement:
+- Firebase ID token verification on the server.
+- Role-based authorization.
+- Organization isolation.
+- Firestore security rules.
+- Firebase Storage security rules.
+- Request validation.
+- Rate limiting on sensitive and AI endpoints.
+- Secure HTTP headers.
+- CORS allowlist.
+- Environment variable validation.
+- Safe error responses.
+- Protection against insecure direct object references.
+- File upload validation.
+- Audit trails.
+- Proper authorization for tenant and technician records.
+
+Do not trust organizationId, role, userId or permission values supplied directly by the browser.
+
+Derive identity and membership from verified authentication and trusted server-side records.
+
+Never expose:
+- Firebase service account private keys.
+- Gemini API keys.
+- Passwords.
+- Private tenant documents.
+- Sensitive environment variables.
+
+# 26. DEMO ENVIRONMENT
+
+Create a demo mode for portfolio reviewers.
+
+Important:
+Demo mode must use a clearly identified demo organization and sample data, isolated from real organizations.
+
+Provide an attractive demo login experience.
+
+If credentials can be configured, document:
+- Demo admin login.
+- Demo manager login.
+- Demo technician login.
+- Demo tenant login.
+
+Do not embed working production credentials in public frontend code.
+
+If public demo accounts are used, ensure they have disposable demo data and no access to real users.
+
+Add a demo data seeding script that creates realistic properties, units, tenants, tickets, vendors and expenses.
+
+Clearly identify sample records as demonstration data.
+
+# 27. UI PAGE-BY-PAGE DESIGN
+
+Login page:
+- Premium split layout.
+- Product logo.
+- Clean login form.
+- Password visibility toggle.
+- Remember-me option.
+- Forgot password.
+- Form validation.
+- Responsive layout.
+
+Dashboard:
+- Sidebar navigation.
+- Greeting.
+- Date range selector.
+- KPI cards.
+- Charts.
+- Activity feed.
+- Quick action buttons.
+
+Properties:
+- Searchable data table.
+- Property thumbnails.
+- Status badges.
+- Property creation modal.
+- Detail page with tabs.
+
+Maintenance:
+- Ticket table.
+- Priority badges.
+- Status filters.
+- Assignment dropdown.
+- Create ticket form.
+- Ticket detail timeline.
+
+AI assistant:
+- Clean chat interface.
+- Suggested prompts.
+- Conversation history.
+- Structured result cards.
+- Apply suggestion button.
+- Clear AI-generated labels.
+
+Finance:
+- Summary cards.
+- Expense table.
+- Monthly charts.
+- Invoice status.
+- Export actions.
+
+Technician:
+- Job cards.
+- Work status.
+- Priority.
+- Due dates.
+- Completion actions.
+
+Tenant portal:
+- Simple navigation.
+- Unit information.
+- Maintenance request form.
+- Request history.
+- Notification centre.
+
+Settings:
+- Tabbed settings.
+- Profile.
+- Organization.
+- Team.
+- Security.
+- Preferences.
+
+# 28. FUNCTIONALITY RULES
+
+These rules must be followed throughout the project.
+
+1. Every visible button must perform a real action.
+2. Every form must validate input.
+3. Every successful write must persist to Firestore.
+4. Every list must retrieve actual data.
+5. Every filter must change the results.
+6. Every chart must use actual records.
+7. Every protected page must enforce access control.
+8. Every loading operation must display loading feedback.
+9. Every error must be handled gracefully.
+10. Every destructive operation must require confirmation.
+11. Every upload must validate file type and size.
+12. Every AI response must be validated.
+13. No placeholder buttons.
+14. No fake payment processing.
+15. No fake WhatsApp integration.
+16. No fake map integration.
+17. No fake analytics.
+18. No hardcoded production credentials.
+19. No silently ignored errors.
+20. No claiming that something works without testing it.
+
+# 29. QUALITY ASSURANCE
+
+Create tests for:
+
+Authentication:
+- Login.
+- Logout.
+- Protected routes.
+- Invalid sessions.
+
+Authorization:
+- Cross-organization access rejection.
+- Tenant data isolation.
+- Technician assignment restrictions.
+- Role permission checks.
+
+Properties:
+- Create property.
+- Edit property.
+- Archive property.
+
+Maintenance:
+- Create ticket.
+- Assign technician.
+- Change status.
+- Add comments.
+- Upload attachment.
+- Resolve ticket.
+
+Finance:
+- Create expense.
+- Calculate totals.
+- Generate invoice.
+- Record payment.
+
+AI:
+- Valid structured response.
+- Malformed response.
+- API unavailable.
+- Rate limit response.
+
+UI:
+- Responsive navigation.
+- Form validation.
+- Loading state.
+- Error state.
+- Empty state.
+
+Run available tests and build commands.
+
+Fix all critical errors before declaring completion.
+
+# 30. PERFORMANCE AND ACCESSIBILITY
+
+- Lazy-load appropriate routes.
+- Avoid unnecessary re-renders.
+- Use paginated queries.
+- Optimize images.
+- Avoid oversized dependencies.
+- Use semantic HTML.
+- Provide accessible labels.
+- Support keyboard navigation.
+- Maintain visible focus indicators.
+- Use appropriate contrast.
+- Ensure responsive layouts.
+- Avoid layout shifts.
+
+# 31. DELIVERY REQUIREMENTS
+
+Deliver a complete project with:
+
+1. Working frontend.
+2. Working backend.
+3. Database integration.
+4. Firebase authentication.
+5. Firestore data model.
+6. Firestore security rules.
+7. Firebase Storage rules.
+8. Gemini integration.
+9. Environment example file.
+10. Seed data script.
+11. Automated tests.
+12. README.
+13. API documentation.
+14. Database documentation.
+15. Architecture explanation.
+16. Deployment guide.
+17. Known limitations.
+
+The README must explain how to:
+- Install dependencies.
+- Configure Firebase.
+- Configure Gemini.
+- Set environment variables.
+- Start frontend and backend.
+- Seed demo data.
+- Run tests.
+- Build for production.
+- Deploy securely.
+
+# 32. IMPLEMENTATION STRATEGY
+
+Do not attempt to generate the entire application in one unstructured response.
+
+Work in controlled development phases.
+
+PHASE 1:
+Project architecture, design system, routing, Firebase configuration and authentication.
+
+PHASE 2:
+Organization management, role-based permissions, dashboard and property management.
+
+PHASE 3:
+Units, tenants, maintenance tickets and technician management.
+
+PHASE 4:
+Gemini AI assistant and structured AI workflows.
+
+PHASE 5:
+Vendors, finance, invoices, reports and notifications.
+
+PHASE 6:
+Document management, audit logs, Arabic RTL and settings.
+
+PHASE 7:
+Testing, security verification, performance and responsive refinement.
+
+At the end of each phase:
+- Summarize implemented features.
+- List files created or modified.
+- List database changes.
+- Run available checks.
+- Identify outstanding work.
+- Fix errors before continuing.
+
+Do not remove previously working features while implementing new ones.
+
+Do not rewrite the entire application unnecessarily.
+
+Maintain a project implementation checklist.
+
+# FINAL PRODUCT STANDARD
+
+The final result must feel like a real commercial SaaS platform that a property management company could evaluate.
+
+The UI must be exceptional, the backend must be functional, and the architecture must be understandable.
+
+Prioritize correctness, security, usability and professional presentation over simply generating a large amount of code.
+
+Do not claim the project is production-ready unless its security, deployment, configuration and operational requirements have actually been verified.
+
+Begin by presenting the proposed architecture, project folder structure, Firestore schema and implementation plan. Then start building Phase 1.

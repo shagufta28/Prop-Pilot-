@@ -1,0 +1,69 @@
+[
+  {
+    "id": "tech-rk-01",
+    "organizationId": "org-dubai-apex-facilities",
+    "userId": "demo-tech-03",
+    "fullName": "Rashid Khan",
+    "email": "tech@proppilot.ae",
+    "phone": "+971 55 456 7890",
+    "skills": [
+      "HVAC Chiller Plants",
+      "Plumbing & Drainage",
+      "BMS Automation",
+      "Variable Refrigerant Flow (VRF)"
+    ],
+    "availability": "Available",
+    "assignedPropertyId": "prop-burj-crown",
+    "assignedPropertyName": "Burj Crown Residence",
+    "employmentStatus": "Full-time",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=80",
+    "activeJobsCount": 8,
+    "completedJobsCount": 84,
+    "rating": 4.9,
+    "createdAt": "2026-01-15T08:00:00Z"
+  },
+  {
+    "id": "tech-sm-02",
+    "organizationId": "org-dubai-apex-facilities",
+    "fullName": "Suresh Menon",
+    "email": "suresh.m@apexfacilities.ae",
+    "phone": "+971 54 812 3901",
+    "skills": [
+      "High Voltage MEP",
+      "Emergency Generators",
+      "Fire Alarm Panels",
+      "Lighting Control DALI"
+    ],
+    "availability": "Busy",
+    "assignedPropertyId": "prop-marina-gate",
+    "assignedPropertyName": "Marina Gate Tower One",
+    "employmentStatus": "Full-time",
+    "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&h=100&q=80",
+    "activeJobsCount": 3,
+    "completedJobsCount": 112,
+    "rating": 4.8,
+    "createdAt": "2026-01-20T08:00:00Z"
+  },
+  {
+    "id": "tech-aa-03",
+    "organizationId": "org-dubai-apex-facilities",
+    "fullName": "Ali Al-Badr",
+    "email": "ali.badr@apexfacilities.ae",
+    "phone": "+971 58 290 1144",
+    "skills": [
+      "Carpentry & Joinery",
+      "Architectural Glazing",
+      "Appliance Diagnostics",
+      "Sanitaryware Fixtures"
+    ],
+    "availability": "Available",
+    "assignedPropertyId": "prop-difc-gate",
+    "assignedPropertyName": "DIFC Gate Precision Center",
+    "employmentStatus": "Full-time",
+    "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=100&h=100&q=80",
+    "activeJobsCount": 1,
+    "completedJobsCount": 65,
+    "rating": 4.7,
+    "createdAt": "2026-02-10T08:00:00Z"
+  }
+]

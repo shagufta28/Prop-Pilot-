@@ -1,0 +1,1191 @@
+# MASTER PROJECT COMPLETION DIRECTIVE — PROPPILOT
+## Transform the existing project into a complete, production-quality, full-stack UAE Property & Facilities Management SaaS
+
+You are acting as a complete senior engineering team consisting of:
+- Principal Software Architect
+- Senior React + TypeScript Developer
+- Senior Node.js + Express Developer
+- Firebase Architect
+- Database Engineer
+- Application Security Engineer
+- UI/UX Designer
+- QA Automation Engineer
+- DevOps Engineer
+
+Your responsibility is to take the EXISTING PropPilot codebase and complete it into a fully functional, integrated, professional property and facilities management SaaS application.
+
+This is an implementation task, not a planning exercise.
+
+Do not just produce documentation, mockups, sample code, or a list of recommendations. Inspect the existing code, fix its problems, implement missing features, connect every frontend module to the backend and database, and test the complete application.
+
+Do not stop after authentication or after one module. Complete the entire product.
+
+---
+
+# 1. NON-NEGOTIABLE RULES
+
+1. Work inside the existing PropPilot project.
+2. Preserve the current UI, visual identity, working components, routes, layouts, and existing design wherever possible.
+3. Do not redesign the entire application.
+4. Do not delete working features just to simplify implementation.
+5. Do not replace real functionality with mock data.
+6. Do not use in-memory arrays as the authoritative database.
+7. Do not use localStorage as the source of truth for business records, roles, or permissions.
+8. Do not silently swallow API, Firebase, or database errors.
+9. Do not report a feature as completed unless it actually works.
+10. Do not report tests as passed unless they were executed.
+11. Do not create duplicate routes, services, schemas, or components unnecessarily.
+12. Use the existing project structure unless there is a strong technical reason to improve it.
+13. Do not introduce unnecessary microservices, Kubernetes, Kafka, Redis, or other infrastructure.
+14. Do not expose Firebase Admin credentials, Gemini API keys, email API keys, or other secrets in frontend code.
+15. Do not use fake authentication in production.
+16. Keep the application responsive on desktop, tablet, and mobile.
+17. Maintain a consistent professional design throughout every module.
+18. Do not stop to ask for approval after every implementation phase. Continue until the complete application is implemented and verified.
+19. If an operation requires credentials, external service access, deployment permissions, or a manual action that you cannot perform, implement everything possible, clearly identify the blocker, and provide exact setup instructions. Never pretend that the external integration is live.
+20. If you reach an execution or context limit, save your progress and create a precise continuation checklist. Continue from the remaining tasks when the next execution is available. Do not restart or overwrite completed work.
+
+# 2. FIRST: AUDIT AND REPAIR THE EXISTING FOUNDATION
+
+Before implementing new modules, inspect the complete repository.
+
+Read:
+- package.json
+- server.ts
+- server/src/**
+- src/**
+- firestore.rules
+- firebase-blueprint.json
+- all authentication and authorization files
+- all API services
+- all database and persistence services
+- all existing pages and components
+- all environment configuration
+- existing test scripts
+- existing documentation
+
+Create an internal implementation checklist and work through it.
+
+## Critical existing issues that must be resolved
+
+### A. Firebase project and database configuration
+
+The existing implementation has:
+- Firebase project ID: elite-dreamlet-0fx4d
+- A configured Firestore database ID: ai-studio-proppilotaiprope-e142c207-86aa-4ce0-8232-174b42791aa8
+- Firebase Admin currently uses getFirestore(app) without passing the configured database ID.
+
+Fix this.
+
+Requirements:
+- Client and server must use the same intended Firebase project and Firestore database.
+- Firebase Admin must explicitly connect to the configured database ID.
+- Use one validated configuration source.
+- Fail clearly if required configuration is missing or inconsistent.
+- Do not silently fall back to a different database.
+- Document how to verify the active Firebase project and database.
+- Do not overwrite Firebase projects or databases.
+
+### B. Organization isolation
+
+Implement proper multi-tenant isolation.
+
+Every business record must belong to an organization.
+
+Use a consistent data ownership structure, such as:
+
+organizations/{organizationId}/properties/{propertyId}
+organizations/{organizationId}/units/{unitId}
+organizations/{organizationId}/tenants/{tenantId}
+organizations/{organizationId}/leases/{leaseId}
+organizations/{organizationId}/workOrders/{workOrderId}
+organizations/{organizationId}/invoices/{invoiceId}
+organizations/{organizationId}/expenses/{expenseId}
+
+Adapt to the existing data model rather than blindly duplicating collections.
+
+Requirements:
+- Never trust organizationId supplied by the frontend without verifying membership.
+- Every backend database query must be scoped to the authenticated organization.
+- Every resource lookup must verify organization ownership.
+- Users from Organization A must never read, modify, or delete Organization B records.
+- Cross-organization requests must return appropriate HTTP 403 or 404 responses.
+- Add automated tests for every sensitive operation.
+
+### C. Firestore security rules
+
+The current rules contain broad signed-in-user access for business collections.
+
+Replace these with proper organization membership and role-aware restrictions.
+
+Requirements:
+- Anonymous users cannot access business data.
+- Unauthenticated users cannot access private records.
+- Users can only access authorized organizations.
+- Users cannot assign themselves elevated roles.
+- Users cannot change organization membership or ownership without authorization.
+- Protect sensitive financial, lease, and audit records.
+- Prevent direct frontend access from bypassing backend authorization.
+
+If business data is accessed exclusively through Express, deny direct client writes to those collections and allow only the minimum necessary reads.
+
+Remember: Firebase Admin SDK bypasses Firestore security rules. The backend must enforce every authorization check independently.
+
+### D. Authentication and membership
+
+Implement secure Firebase authentication.
+
+Flow:
+
+1. User signs in through Firebase Client SDK.
+2. Frontend obtains Firebase ID token.
+3. Frontend sends token in Authorization: Bearer header.
+4. Express verifies token using Firebase Admin verifyIdToken().
+5. Backend loads trusted organization membership.
+6. Backend determines role and permissions from server-side records.
+7. Backend authorizes the requested operation.
+
+Requirements:
+- Do not trust x-user-role, x-org-id, or similar client headers.
+- Do not trust role or organization data stored in localStorage.
+- Do not allow unverified email to claim an existing membership.
+- Prefer Firebase UID as the membership identity.
+- Require verified email for any email-based account-linking process.
+- Provide proper login, logout, password reset, and session handling.
+- Handle expired tokens and revoked sessions appropriately.
+- Do not confuse Firebase ID tokens with Firebase custom tokens.
+- Do not claim Firebase ID tokens are immediately revoked by frontend logout.
+- Implement appropriate token revocation or application-session invalidation where required.
+- Never grant SUPER_ADMIN automatically to an ordinary new user.
+
+### E. Demo environment isolation
+
+The existing demo implementation includes predictable session tokens.
+
+Replace this with a safe demo system.
+
+Requirements:
+- Demo functionality must be explicitly enabled.
+- Demo sessions must use cryptographically secure random tokens.
+- Sessions must expire.
+- Demo data must be isolated from real organizations.
+- Demo users must never access production records.
+- Demo SUPER_ADMIN must not become a real production SUPER_ADMIN.
+- Do not expose predictable reusable authentication tokens in source code.
+- Make the distinction between demo mode and production mode explicit.
+
+### F. Persistent database architecture
+
+The current code has business records maintained in in-memory dbState arrays and additional Firestore synchronization in frontend services.
+
+Remove this conflicting architecture.
+
+Use Firestore as the authoritative persistent database.
+
+Requirements:
+- Express + Firebase Admin own all business data operations.
+- Frontend communicates with the backend API.
+- All critical writes must be awaited.
+- A failed database write must return an appropriate error.
+- Do not report success before persistence succeeds.
+- Implement appropriate transactions and batched writes.
+- Add pagination and filtering for large collections.
+- Implement safe data migrations where necessary.
+- Do not destroy existing user data.
+
+A backend restart must never erase business records.
+
+---
+
+# 3. COMPLETE APPLICATION MODULES
+
+Implement all modules below. Every module must have a functional frontend, backend endpoints, persistent Firestore integration, validation, authorization, loading states, error handling, and tests.
+
+## MODULE 1 — Authentication and Organization Management
+
+Implement:
+- Login
+- Logout
+- Forgot password
+- Password reset
+- Firebase authentication
+- User profile
+- Organization creation and onboarding
+- Organization settings
+- Organization membership
+- Invite users
+- Accept invitations
+- Activate/deactivate members
+- Role assignment
+- Permission management
+- User profile editing
+- Secure account switching if multiple organizations are supported
+
+Roles:
+
+SUPER_ADMIN:
+- Platform-level administration
+- Organization management
+- Platform configuration
+- Global analytics
+- Support and system monitoring
+
+PROPERTY_MANAGER:
+- Manage assigned properties
+- Units
+- Tenants
+- Leases
+- Maintenance
+- Invoices
+- Expenses
+- Reports
+- Team assignments
+
+TECHNICIAN:
+- View assigned work orders
+- Update work order status
+- Add notes
+- Upload maintenance photographs
+- Record work completion
+- View permitted property information
+
+TENANT:
+- View own profile
+- View own lease information
+- Submit maintenance requests
+- Track request status
+- View own invoices and documents
+- Receive notifications
+
+VENDOR:
+- View assigned vendor work
+- Update permitted job statuses
+- Upload quotations and invoices
+- View only assigned work and relevant information
+
+Implement permission checks on the backend for every operation.
+
+Do not rely on hiding frontend buttons as authorization.
+
+## MODULE 2 — Main Dashboard
+
+Build a functional dashboard with real Firestore-derived information.
+
+Display:
+- Total properties
+- Total units
+- Occupied units
+- Vacant units
+- Occupancy percentage
+- Active tenants
+- Expiring leases
+- Open maintenance requests
+- Overdue maintenance requests
+- Completed maintenance requests
+- Monthly revenue
+- Outstanding invoices
+- Total expenses
+- Net income
+- Recent activities
+- Maintenance status distribution
+- Occupancy trends
+- Revenue trends
+- Upcoming tasks
+
+Requirements:
+- Filters by date, property, and status.
+- Organization-specific metrics.
+- Role-specific dashboard views.
+- Proper empty states.
+- No fabricated statistics presented as real business data.
+
+## MODULE 3 — Properties Management
+
+Implement:
+- Properties listing
+- Property creation
+- Property editing
+- Property details
+- Property archive/deactivation
+- Property image uploads
+- Property documents
+- Property search
+- Sorting
+- Pagination
+- Filtering
+- Property-level statistics
+
+Property fields:
+- Property name
+- Property code
+- Property type
+- Description
+- Address
+- Emirate
+- Area/community
+- Building number
+- Total floors
+- Total units
+- Owner details
+- Management details
+- Facilities
+- Status
+- Images
+- Documents
+- Created/updated timestamps
+
+Use UAE locations and AED currency where relevant.
+
+## MODULE 4 — Units Management
+
+Implement:
+- Create units
+- Edit units
+- Delete/archive units safely
+- Unit details
+- Assign property
+- Unit type
+- Unit number
+- Floor
+- Bedrooms
+- Bathrooms
+- Area in square feet
+- Furnishing status
+- Rental amount
+- Sale price if applicable
+- Unit availability
+- Occupancy status
+- Unit photographs
+- Maintenance history
+- Tenant association
+
+Unit statuses:
+- Available
+- Occupied
+- Under Maintenance
+- Reserved
+- Inactive
+
+Prevent invalid tenant and lease assignments.
+
+## MODULE 5 — Tenant Management
+
+Implement:
+- Tenant registration
+- Tenant editing
+- Tenant profile
+- Tenant contact details
+- Emergency contact
+- Identification document metadata
+- Passport/Emirates ID document upload where appropriate
+- Assigned property
+- Assigned unit
+- Lease association
+- Payment history
+- Maintenance history
+- Tenant status
+- Tenant search and filters
+
+Protect personal information and restrict access by role.
+
+Do not expose sensitive identification documents publicly.
+
+## MODULE 6 — Lease Management
+
+Implement:
+- Create lease
+- Edit lease
+- Lease renewal
+- Lease termination
+- Lease documents
+- Lease status
+- Start date
+- End date
+- Rental amount
+- Payment schedule
+- Security deposit
+- Payment frequency
+- Tenant association
+- Property/unit association
+- Renewal reminders
+- Expiry alerts
+- Lease history
+
+Lease statuses:
+- Draft
+- Active
+- Expiring
+- Expired
+- Terminated
+- Renewed
+
+Business rules:
+- Prevent conflicting active leases for the same unit.
+- Prevent invalid date ranges.
+- Keep lease history.
+- Do not permanently erase historical financial or lease records.
+
+## MODULE 7 — Maintenance and Work Orders
+
+This is one of the most important modules.
+
+Implement:
+- Maintenance request creation
+- Tenant-submitted requests
+- Manager-created requests
+- Technician assignment
+- Vendor assignment
+- Priority management
+- Category management
+- Status tracking
+- Work notes
+- Before/after photographs
+- Attachments
+- Estimated costs
+- Actual costs
+- Due dates
+- Completion dates
+- Maintenance history
+- SLA tracking
+- Notifications
+
+Categories:
+- Plumbing
+- Electrical
+- HVAC
+- Carpentry
+- Painting
+- Cleaning
+- General Maintenance
+- Other
+
+Priority:
+- Low
+- Medium
+- High
+- Emergency
+
+Statuses:
+- Open
+- Assigned
+- In Progress
+- On Hold
+- Completed
+- Cancelled
+
+Enforce valid status transitions.
+
+Technicians must only access work assigned to them or explicitly permitted work.
+
+## MODULE 8 — AI Maintenance Assistant
+
+Integrate Google Gemini through the backend only.
+
+Never expose the Gemini API key in frontend code.
+
+Features:
+- Analyse maintenance request descriptions.
+- Suggest possible maintenance categories.
+- Suggest priority levels.
+- Generate technician work summaries.
+- Suggest troubleshooting checklists.
+- Generate tenant-friendly maintenance updates.
+- Summarize maintenance history.
+- Suggest preventive maintenance schedules.
+- Analyse repeated maintenance patterns.
+
+Requirements:
+- AI suggestions must be distinguishable from confirmed facts.
+- A human manager must approve critical decisions.
+- AI must not autonomously approve expenses, payments, or safety-critical work.
+- Handle API errors, quotas, and unavailable services gracefully.
+- Validate Gemini responses before using them.
+- Store relevant AI activity logs without exposing secrets.
+- Never invent actual inspection results or claim a technician visited when no visit occurred.
+
+## MODULE 9 — Finance and Accounting
+
+Implement:
+- Invoices
+- Invoice creation
+- Invoice editing
+- Invoice numbering
+- Tenant billing
+- Rent invoices
+- Maintenance invoices
+- Expense records
+- Vendor invoices
+- Payment tracking
+- Outstanding balances
+- Partial payments
+- Payment history
+- Refund/credit records where appropriate
+- Financial dashboard
+- Date-based reports
+- Property-level financial summaries
+- Export to CSV
+
+Invoice fields:
+- Invoice number
+- Organization
+- Tenant
+- Property
+- Unit
+- Issue date
+- Due date
+- Description
+- Line items
+- Subtotal
+- Discount
+- VAT rate
+- VAT amount
+- Total
+- Paid amount
+- Outstanding amount
+- Payment status
+
+Use AED as the default currency.
+
+Implement UAE VAT as a configurable 5% default where applicable.
+
+Important:
+- Do not automatically apply VAT to every transaction without considering the transaction type and applicable tax treatment.
+- Do not claim legal or tax compliance certification.
+- Use server-side calculations.
+- Use integer minor currency units or a decimal-safe calculation approach.
+- Never trust frontend-calculated totals.
+- Prevent duplicate invoice numbers within an organization.
+- Maintain financial audit trails.
+
+## MODULE 10 — Expenses and Vendor Management
+
+Implement:
+- Vendor profiles
+- Vendor contact information
+- Vendor categories
+- Vendor documents
+- Vendor quotations
+- Vendor assignments
+- Expense creation
+- Expense approval workflow
+- Expense categories
+- Receipt uploads
+- Expense status
+- Vendor payment tracking
+- Property-level expense reports
+
+Expense categories:
+- Maintenance
+- Utilities
+- Cleaning
+- Security
+- Repairs
+- Insurance
+- Management
+- Other
+
+Implement appropriate manager permissions and approval limits.
+
+## MODULE 11 — Documents and File Management
+
+Implement secure document management.
+
+Features:
+- Property documents
+- Lease documents
+- Tenant documents
+- Invoice PDFs
+- Expense receipts
+- Maintenance photographs
+- Vendor documents
+- Upload
+- Download
+- Preview
+- Delete/archive
+- Document categorization
+- Document search
+- Upload history
+
+Use Firebase Storage or an appropriately secured cloud storage service.
+
+Requirements:
+- Private storage by default.
+- Verify organization ownership before generating access.
+- Restrict file types and sizes.
+- Validate uploaded files.
+- Use short-lived authorized download URLs where appropriate.
+- Store metadata in Firestore.
+- Do not rely on local server disk for production persistence.
+- Never expose private documents through permanent public URLs.
+
+## MODULE 12 — Notifications
+
+Implement:
+- In-app notifications
+- Unread count
+- Mark as read
+- Mark all as read
+- Notification history
+- Lease expiry notifications
+- Maintenance assignment notifications
+- Maintenance status notifications
+- Invoice due notifications
+- Overdue payment notifications
+- Invitation notifications
+- Relevant email notifications
+
+Create email templates for:
+- Welcome
+- Invitation
+- Lease expiry
+- Maintenance assigned
+- Maintenance completed
+- Invoice issued
+- Payment reminder
+
+Use Resend or another supported email provider through backend configuration.
+
+If no provider credentials are configured, retain in-app notifications and clearly show email delivery as not configured. Do not pretend an email was sent.
+
+## MODULE 13 — Reports and Analytics
+
+Implement real reports for:
+- Occupancy
+- Properties
+- Units
+- Tenants
+- Lease expiry
+- Maintenance performance
+- Technician workload
+- Revenue
+- Expenses
+- Outstanding invoices
+- Vendor performance
+
+Features:
+- Date filters
+- Property filters
+- Export CSV
+- Print-friendly reports
+- Appropriate charts
+- Role-based access
+- Organization-specific results
+
+## MODULE 14 — Activity Logs and Audit Trail
+
+Implement append-only audit records for sensitive operations.
+
+Log:
+- User
+- Organization
+- Action
+- Resource type
+- Resource ID
+- Timestamp
+- Relevant change summary
+- Request correlation ID
+
+Track:
+- Login events
+- Membership changes
+- Property changes
+- Unit changes
+- Tenant changes
+- Lease changes
+- Financial operations
+- Maintenance changes
+- Document actions
+- Permission changes
+
+Users must not be able to edit or delete audit records through normal application operations.
+
+Avoid logging passwords, tokens, API keys, or sensitive identity document contents.
+
+## MODULE 15 — Application Settings
+
+Implement:
+- Organization profile
+- Company logo
+- Address
+- Contact details
+- Default currency
+- Timezone
+- Date format
+- VAT configuration
+- Notification preferences
+- User profile
+- Security settings
+- Role and permission management
+
+Use UAE defaults where suitable:
+- Currency: AED
+- Timezone: Asia/Dubai
+- Locale: English
+
+Do not hardcode these in a way that prevents future configuration.
+
+## MODULE 16 — Arabic and RTL Support
+
+Add Arabic language support without breaking the existing English interface.
+
+Implement:
+- English/Arabic language switch
+- RTL layout
+- Correct navigation alignment
+- RTL-aware forms
+- RTL-aware tables
+- Translated navigation and common labels
+- Appropriate Arabic font support
+
+Keep English as the default.
+
+Do not merely flip the page direction while leaving components broken.
+
+---
+
+# 4. USER EXPERIENCE AND DESIGN REQUIREMENTS
+
+Preserve the current PropPilot design language.
+
+The product should feel like a premium enterprise SaaS platform used by UAE property management companies.
+
+Design principles:
+- Professional
+- Minimal
+- Premium
+- Consistent
+- Spacious
+- Easy to navigate
+- Accessible
+- Responsive
+
+Use:
+- Existing navy/white/teal visual identity.
+- Consistent spacing.
+- Clear typography.
+- Professional tables.
+- Useful filters.
+- Consistent form layouts.
+- Proper confirmation dialogs.
+- Toast notifications.
+- Skeleton loading.
+- Empty states.
+- Error states.
+- Responsive side navigation.
+- Accessible buttons and forms.
+
+Do not introduce unnecessary colours, gradients, animations, or decorative components.
+
+Every page must be usable, not just visually attractive.
+
+All existing navigation items must lead to real working pages.
+
+No dead buttons.
+
+No empty placeholder pages.
+
+No fake success messages.
+
+---
+
+# 5. TECHNICAL ARCHITECTURE
+
+Use the existing stack wherever possible.
+
+Preferred architecture:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Existing component library and styles
+- TanStack Query or existing query infrastructure where appropriate
+- React Hook Form and Zod where useful
+
+Backend:
+- Node.js
+- Express
+- TypeScript
+- Firebase Admin SDK
+
+Authentication:
+- Firebase Authentication
+- Verified Firebase ID tokens
+- Trusted server-side membership and permission checks
+
+Database:
+- Cloud Firestore
+
+Storage:
+- Firebase Storage
+
+AI:
+- Gemini API called only from backend
+
+Email:
+- Resend or configured provider
+
+Architecture rules:
+- Modular monolith.
+- Separate routes, controllers, services, repositories, middleware, validation schemas, and types where appropriate.
+- Centralized error handling.
+- Consistent API response format.
+- Input validation.
+- Pagination.
+- Structured logging.
+- Environment-based configuration.
+- No secrets in Git.
+- No unnecessary dependencies.
+
+Do not rewrite the project into another framework.
+
+---
+
+# 6. DATA MODEL AND BUSINESS RULES
+
+Create or refine a consistent data model for:
+
+- organizations
+- members
+- invitations
+- properties
+- units
+- tenants
+- leases
+- workOrders
+- vendors
+- invoices
+- payments
+- expenses
+- documents
+- notifications
+- auditLogs
+- settings
+
+Each record must include appropriate fields:
+- id
+- organizationId
+- createdAt
+- updatedAt
+- createdBy
+- updatedBy
+- status where applicable
+
+Use server-generated IDs and timestamps where appropriate.
+
+Use Firestore transactions for operations that must be atomic.
+
+Examples:
+- Creating an active lease must validate unit availability.
+- Assigning a tenant to a unit must preserve occupancy consistency.
+- Creating an invoice must calculate amounts on the server.
+- Recording a payment must update invoice balances atomically.
+- Deleting a property must not silently destroy its leases, tenants, invoices, or maintenance history.
+- Organization membership changes must be audited.
+
+Use soft deletion or archival for historical business records where appropriate.
+
+Add indexes for frequently used queries.
+
+---
+
+# 7. SECURITY REQUIREMENTS
+
+Perform a complete security review.
+
+Implement:
+- Firebase ID token verification.
+- Trusted organization membership.
+- Backend RBAC.
+- Organization isolation.
+- Firestore security rules.
+- Storage security rules.
+- Secure file uploads.
+- Input validation.
+- Rate limiting for sensitive endpoints.
+- Secure HTTP headers.
+- CORS configuration.
+- Safe error responses.
+- Secret management.
+- Audit logging.
+- Protection against IDOR vulnerabilities.
+- Protection against privilege escalation.
+- Protection against unauthorized document access.
+- Protection against cross-organization data access.
+
+Do not trust frontend-supplied:
+- role
+- permissions
+- organization ID
+- invoice totals
+- payment status
+- approval status
+- ownership
+- administrative flags
+
+Never return service-account credentials or internal error stack traces to users.
+
+---
+
+# 8. TESTING — ACTUALLY EXECUTE THE TESTS
+
+Create a proper test suite.
+
+Test:
+
+Authentication:
+- Valid Firebase ID token.
+- Invalid token.
+- Expired token.
+- Missing token.
+- Anonymous user.
+- Unverified account.
+- Revoked token where supported.
+
+Authorization:
+- SUPER_ADMIN.
+- PROPERTY_MANAGER.
+- TECHNICIAN.
+- TENANT.
+- VENDOR.
+- Forged role headers.
+- Forged organization headers.
+- Unauthorized operations.
+
+Multi-tenancy:
+- Organization A cannot read Organization B data.
+- Organization A cannot update Organization B data.
+- Organization A cannot delete Organization B data.
+- Tenant cannot view another tenant's records.
+- Technician cannot view unassigned work orders.
+
+Properties and units:
+- Create.
+- Read.
+- Update.
+- Archive.
+- Validation.
+- Persistence after restart.
+
+Tenants and leases:
+- Create.
+- Update.
+- Renew.
+- Terminate.
+- Prevent conflicting leases.
+- Correct tenant/unit relationships.
+
+Maintenance:
+- Create request.
+- Assign technician.
+- Change status.
+- Upload attachment.
+- Complete work.
+- Prevent unauthorized transitions.
+
+Finance:
+- Invoice calculations.
+- VAT calculations.
+- Payment tracking.
+- Partial payment.
+- Duplicate invoice prevention.
+- Expense approvals.
+- Audit trail.
+
+Documents:
+- Unauthorized download denied.
+- Wrong organization denied.
+- Invalid file type denied.
+- File size restrictions.
+- Storage persistence.
+
+General:
+- Frontend build.
+- TypeScript checks.
+- Backend build.
+- Lint.
+- API tests.
+- Database integration tests.
+- Responsive page checks where tooling supports them.
+
+Use Firebase Emulator Suite or an isolated test Firebase project for automated tests where possible.
+
+Never use real production data for destructive testing.
+
+Do not use mocked Firebase authentication as proof that real Firebase authentication works.
+
+Clearly distinguish:
+- Unit tests
+- Integration tests
+- Firebase emulator tests
+- Live external-service tests
+- Manual configuration still required
+
+---
+
+# 9. ENVIRONMENT AND DEPLOYMENT
+
+Create a complete `.env.example` with every required variable.
+
+Document:
+- Firebase project ID
+- Firestore database ID
+- Firebase client configuration
+- Firebase Admin configuration
+- Gemini API key
+- Storage configuration
+- Email provider configuration
+- Frontend URL
+- Backend URL
+- CORS origins
+- Demo mode setting
+- Other required settings
+
+Do not put real secrets in `.env.example`.
+
+Ensure:
+- Development works locally.
+- Production configuration is separate.
+- Demo mode is disabled by default in production.
+- No production secrets are committed.
+- Frontend and backend build independently.
+- The application has a clear startup process.
+
+Provide:
+- Local setup instructions.
+- Firebase setup instructions.
+- Firestore rules deployment instructions.
+- Storage rules deployment instructions.
+- Database index deployment instructions.
+- Build commands.
+- Test commands.
+- Deployment instructions.
+- Troubleshooting guide.
+
+Do not claim that the application has been deployed unless deployment was actually performed and verified.
+
+---
+
+# 10. FINAL ACCEPTANCE CRITERIA
+
+The project is NOT complete until all of the following are satisfied.
+
+[ ] Existing UI preserved.
+[ ] Existing working routes preserved.
+[ ] Authentication works.
+[ ] Logout works.
+[ ] Organization onboarding works.
+[ ] Membership and roles work.
+[ ] Backend authorization works.
+[ ] Cross-organization access is blocked.
+[ ] Firestore database configuration is correct.
+[ ] Business data is persistently stored.
+[ ] Properties module works end to end.
+[ ] Units module works end to end.
+[ ] Tenants module works end to end.
+[ ] Leases module works end to end.
+[ ] Maintenance module works end to end.
+[ ] Gemini assistant works when configured.
+[ ] Finance module works end to end.
+[ ] Expenses and vendors work.
+[ ] Document management works.
+[ ] Notifications work.
+[ ] Reports use real data.
+[ ] Audit logs work.
+[ ] Organization settings work.
+[ ] Arabic RTL support works.
+[ ] Responsive UI works.
+[ ] No dead navigation items.
+[ ] No critical security vulnerabilities remain.
+[ ] No business records depend on in-memory persistence.
+[ ] No critical persistence errors are silently ignored.
+[ ] Frontend builds successfully.
+[ ] Backend builds successfully.
+[ ] Automated tests have been executed.
+[ ] Firebase integration has been verified in an isolated environment.
+[ ] Deployment documentation is complete.
+
+A feature that cannot be verified must be labelled NOT VERIFIED, not PASS.
+
+---
+
+# 11. FINAL DELIVERABLES
+
+When implementation is complete, create or update:
+
+1. docs/PROJECT_ARCHITECTURE.md
+2. docs/DATABASE_SCHEMA.md
+3. docs/API_DOCUMENTATION.md
+4. docs/AUTHENTICATION_AND_SECURITY.md
+5. docs/ENVIRONMENT_SETUP.md
+6. docs/LOCAL_DEVELOPMENT.md
+7. docs/DEPLOYMENT_GUIDE.md
+8. docs/TESTING_REPORT.md
+9. docs/FEATURE_COMPLETION_MATRIX.md
+10. docs/KNOWN_LIMITATIONS.md
+11. .env.example
+
+The final report must include:
+
+- What was implemented.
+- What was repaired.
+- What existing files were changed.
+- What files were created.
+- What database structure is used.
+- What API endpoints are available.
+- Which roles can access which modules.
+- Which tests were actually executed.
+- Exact test results.
+- Any remaining errors.
+- External credentials still required.
+- Manual setup steps.
+- Any feature that remains incomplete or unverified.
+
+Do not hide failures.
+
+---
+
+# 12. EXECUTION INSTRUCTIONS
+
+Start by inspecting the entire existing codebase.
+
+Then execute the full project completion in a dependency-aware order:
+
+1. Foundation, database and security repairs.
+2. Authentication and organization management.
+3. Properties and units.
+4. Tenants and leases.
+5. Maintenance and technicians.
+6. AI maintenance assistant.
+7. Finance, expenses and vendors.
+8. Documents and storage.
+9. Notifications.
+10. Reports and analytics.
+11. Audit logs and settings.
+12. Arabic RTL and responsive refinement.
+13. Complete integration testing.
+14. Final bug fixing and documentation.
+
+You are authorized to make the necessary changes within this project to achieve the stated outcome.
+
+Do not merely tell me what needs to be done. DO THE WORK.
+
+Do not stop after writing a plan.
+
+Do not stop after creating files.
+
+Do not stop after making the UI look complete.
+
+Do not stop when only the frontend works.
+
+Do not stop when only the backend works.
+
+Do not stop when the build passes.
+
+Continue until the entire application has been implemented and tested to the extent permitted by the available environment.
+
+If a credential or external service prevents a feature from being activated, finish its implementation, isolate the missing configuration, and clearly explain the one manual action needed.
+
+**FINAL GOAL: A complete, secure, persistent, responsive, professional, full-stack PropPilot application ready for a real demonstration to UAE property management companies and suitable for further production deployment after the documented live-environment checks.**

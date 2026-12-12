@@ -1,0 +1,350 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "Enterprise tenant workspace isolated by organization ID",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "businessEmail": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 50 },
+        "timeZone": { "type": "string", "maxLength": 50 },
+        "defaultCurrency": { "type": "string", "enum": ["AED", "USD", "INR"] },
+        "vatRate": { "type": "number" },
+        "subscriptionPlan": { "type": "string", "enum": ["Starter", "Professional", "Enterprise"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "trial"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "businessEmail", "defaultCurrency", "status"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role-based access within an organization",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "email": { "type": "string", "maxLength": 120 },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "PROPERTY_MANAGER", "TECHNICIAN", "TENANT", "VENDOR"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["active", "inactive", "invited"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "organizationId", "email", "fullName", "role", "status"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate property asset managed in PropPilot",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["Residential", "Commercial", "Mixed-use", "Office", "Retail", "Industrial"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "address": { "type": "string", "maxLength": 200 },
+        "buildingName": { "type": "string", "maxLength": 120 },
+        "area": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "country": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 30 },
+        "floors": { "type": "number" },
+        "totalUnits": { "type": "number" },
+        "propertyManagerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Under Maintenance", "Archived"] },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "amenities": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "name", "type", "city", "status"]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "Specific rentable unit or apartment inside a property",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "unitNumber": { "type": "string", "maxLength": 40 },
+        "floor": { "type": "number" },
+        "unitType": { "type": "string", "maxLength": 50 },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "areaSqFt": { "type": "number" },
+        "monthlyRent": { "type": "number" },
+        "annualRent": { "type": "number" },
+        "occupancyStatus": { "type": "string", "enum": ["Occupied", "Vacant", "Reserved", "Under Maintenance"] },
+        "tenantId": { "type": "string" },
+        "leaseStartDate": { "type": "string" },
+        "leaseEndDate": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "propertyId", "unitNumber", "occupancyStatus", "monthlyRent"]
+    },
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Tenant occupant record with lease terms and contact info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "assignedPropertyId": { "type": "string" },
+        "assignedUnitId": { "type": "string" },
+        "leaseStartDate": { "type": "string" },
+        "leaseEndDate": { "type": "string" },
+        "monthlyRent": { "type": "number" },
+        "securityDeposit": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Notice", "Past", "Suspended"] },
+        "emergencyContact": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "fullName", "email", "status"]
+    },
+    "MaintenanceTicket": {
+      "title": "MaintenanceTicket",
+      "description": "Maintenance incident or service request with SLA and lifecycle",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "tenantId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["Plumbing", "Electrical", "HVAC", "Carpentry", "Painting", "Cleaning", "Pest Control", "Appliance Repair", "Structural", "Other"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "status": { "type": "string", "enum": ["New", "Assigned", "In Progress", "On Hold", "Resolved", "Closed", "Reopened"] },
+        "assignedTechnicianId": { "type": "string" },
+        "assignedVendorId": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "slaDeadline": { "type": "string" },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "attachments": { "type": "string", "maxLength": 2000 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "resolvedAt": { "type": "string" },
+        "closedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "propertyId", "title", "category", "priority", "status"]
+    },
+    "Technician": {
+      "title": "Technician",
+      "description": "Internal or contracted facilities technician specialist",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "skills": { "type": "string", "maxLength": 300 },
+        "availability": { "type": "string", "enum": ["Available", "Busy", "On Leave"] },
+        "assignedPropertyId": { "type": "string" },
+        "employmentStatus": { "type": "string", "enum": ["Full-time", "Contractor", "On-demand"] },
+        "activeJobsCount": { "type": "number" },
+        "completedJobsCount": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "fullName", "email", "availability"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "External contractor or facility maintenance vendor company",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "contactPerson": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "serviceCategories": { "type": "string", "maxLength": 300 },
+        "address": { "type": "string", "maxLength": 200 },
+        "licenseNumber": { "type": "string", "maxLength": 80 },
+        "paymentTerms": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Preferred"] },
+        "rating": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "companyName", "contactPerson", "email", "status"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operating and maintenance expense ledger item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "propertyId": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "vendorId": { "type": "string" },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "USD", "INR"] },
+        "taxAmount": { "type": "number" },
+        "invoiceReference": { "type": "string", "maxLength": 80 },
+        "expenseDate": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Cancelled"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["organizationId", "propertyId", "category", "amount", "currency", "paymentStatus"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Customer rent or facility charges billing invoice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "invoiceNumber": { "type": "string", "maxLength": 50 },
+        "organizationId": { "type": "string" },
+        "tenantId": { "type": "string" },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "propertyId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "invoiceDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "taxRate": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AED", "USD", "INR"] },
+        "paymentStatus": { "type": "string", "enum": ["Draft", "Sent", "Partially Paid", "Paid", "Overdue", "Cancelled"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["invoiceNumber", "organizationId", "customerName", "dueDate", "totalAmount", "paymentStatus"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and operational event audit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "action": { "type": "string", "maxLength": 100 },
+        "resourceType": { "type": "string", "maxLength": 60 },
+        "resourceId": { "type": "string", "maxLength": 100 },
+        "details": { "type": "string", "maxLength": 2000 },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["organizationId", "userId", "action", "resourceType", "timestamp"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app operational event notification for users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "recipientUserId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 150 },
+        "message": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "maxLength": 50 },
+        "link": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["organizationId", "recipientUserId", "title", "message", "isRead"]
+    },
+    "OrganizationMember": {
+      "title": "OrganizationMember",
+      "description": "Trusted organization membership record with assigned role and status",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "PROPERTY_MANAGER", "TECHNICIAN", "TENANT", "VENDOR"] },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "suspended", "invited"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "organizationId", "role", "displayName", "email", "status"]
+    }
+  },
+  "firestore": {
+    "/organizations/{organizationId}": {
+      "schema": "Organization",
+      "description": "Multi-tenant company profiles"
+    },
+    "/organizations/{organizationId}/members/{userId}": {
+      "schema": "OrganizationMember",
+      "description": "Trusted organization members and RBAC role assignments"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile with role and organization link"
+    },
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Buildings and real estate assets"
+    },
+    "/units/{unitId}": {
+      "schema": "Unit",
+      "description": "Rental units linked to properties"
+    },
+    "/tenants/{tenantId}": {
+      "schema": "Tenant",
+      "description": "Tenant leases and emergency details"
+    },
+    "/maintenanceTickets/{ticketId}": {
+      "schema": "MaintenanceTicket",
+      "description": "Maintenance requests and lifecycle tracking"
+    },
+    "/technicians/{technicianId}": {
+      "schema": "Technician",
+      "description": "Maintenance technicians and workloads"
+    },
+    "/vendors/{vendorId}": {
+      "schema": "Vendor",
+      "description": "Contractors and external service providers"
+    },
+    "/expenses/{expenseId}": {
+      "schema": "Expense",
+      "description": "Facility and property operational expenses"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": "Invoice",
+      "description": "Tenant rent and service invoices"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Immutable security and audit trail"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Operational user notifications"
+    }
+  }
+}
