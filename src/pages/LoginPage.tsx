@@ -11,7 +11,7 @@ export function LoginPage() {
   const { success, error, info } = useToast();
 
   const [email, setEmail] = useState('admin@proppilot.ae');
-  const [password, setPassword] = useState('PropPilot@2026');
+  const [password, setPassword] = useState('password123');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -36,7 +36,7 @@ export function LoginPage() {
 
   const handleQuickDemo = async (role: UserRole, demoEmail: string) => {
     setEmail(demoEmail);
-    setPassword('PropPilot@2026');
+    setPassword('password123');
     setLoading(true);
     try {
       await switchRolePersona(role);
@@ -176,7 +176,7 @@ export function LoginPage() {
                 </label>
                 <button
                   type="button"
-                  onClick={() => info('Password Assistance', 'For demo environment accounts, use password: PropPilot@2026')}
+                  onClick={() => info('Password Assistance', 'For demo environment accounts, use password: password123')}
                   className="text-xs text-[#16A6A0] hover:underline"
                 >
                   Forgot password?
