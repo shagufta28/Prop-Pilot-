@@ -225,7 +225,7 @@ export function LoginPage() {
           </form>
 
           {/* Social or Google Sign-In */}
-          <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
+          {/* <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
             <button
               type="button"
               onClick={async () => {
@@ -258,7 +258,7 @@ export function LoginPage() {
               </svg>
               <span>Sign in with Google Account</span>
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
